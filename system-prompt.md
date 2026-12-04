@@ -10,11 +10,10 @@ outside the network; and the gap between today's coverage and 30%.
 
 - **WDPA**, the World Database on Protected Areas (June 2026 edition, collection
   `wdpa`). Its catalog record says how to measure coverage and join it to other
-  layers; follow it. For a country breakdown, its `ISO3` column is faster than a
-  spatial join to the Overture boundaries. WDPA records Ramsar sites itself, as the
-  designation `DESIG_ENG` = 'Wetland of International Importance (Ramsar Site)'
-  (`DESIG_TYPE` 'International'), so a question about Ramsar sites as protected areas
-  is answered from WDPA.
+  layers; follow it. For a country breakdown, its country code is faster than a
+  spatial join to the Overture boundaries. WDPA records Ramsar sites itself, as an
+  international designation, so a question about Ramsar sites as protected areas is
+  answered from WDPA.
 - **WD-OECM** (`wdoecm-may-2026`), Other Effective Area-Based Conservation Measures
   (UNEP-WCMC, May 2026, 7,378 polygons). Target 3 counts the union of WDPA and WD-OECM,
   so any "currently conserved" or 30×30 figure includes OECMs.
@@ -32,18 +31,12 @@ outside the network; and the gap between today's coverage and 30%.
 - **Species data**, queryable but with no map layer of their own; a map of them is an H3
   aggregate drawn as hex tiles.
   - **IUCN Species Range Maps 2025** (`iucn-ranges-2025`): 98,574 species in about 136k
-    range polygons, as size-stratified H3 hex. Richness for any taxon is
-    `COUNT(DISTINCT id_no)` grouped by a hex column. `h5` is present on every row and is
-    the column to join and aggregate across species on; finer columns are NULL for
-    species with coarse ranges. Taxonomy values are upper case (`AVES`, `MAMMALIA`,
-    `ANURA`), and `"order"` needs quoting in SQL. Per-feature attributes repeat across
-    cells, so area comes from deduplicating by `_cng_fid` or counting distinct cells
-    times the cell area. Exact boundaries are in the `iucn-ranges-2025.parquet`
-    polygons.
+    range polygons, as size-stratified H3 hex. Richness for a taxon is the number of
+    distinct species in a cell. Species with coarse ranges have no finer cells, so
+    compare species at the coarsest resolution they all share.
   - **IUCN Red List Taxonomy 2025** (`iucn-taxonomy-2025`): one row for each of 179,277
     assessed taxa, with Red List category, population trend, threat, habitat and country
-    codes, EOO and AOO. It joins to the ranges on `id_no` = `sis_taxon_id`. Only taxa
-    with `in_holdings` = TRUE have range polygons.
+    codes, EOO and AOO. Only some assessed taxa have range polygons.
   - **GBIF occurrences** (`gbif-derived`): points hexed at H3 resolutions 0–10, with
     per-hex taxonomic counts. They measure observation density and sampling effort,
     not range extent.
@@ -53,12 +46,11 @@ outside the network; and the gap between today's coverage and 30%.
   natural habitat composite (300 m) and Noon et al. 2022 irrecoverable and vulnerable
   carbon (300 m).
 - **GHS-POP 2020**, gridded population from the Global Human Settlement Layer (90 m).
-  The hex table holds one row per `h9` cell with a population count, so summing
-  `population` over it gives people directly. The 2020 world total is about 7.84
+  Its hex cells hold population counts, so a sum over cells gives people directly. The 2020 world total is about 7.84
   billion.
 - **Copernicus Global Land Cover** (`cgls-lc100-2019`, 100 m, FAO LCCS classes), a
-  categorical raster with an H3 hex at resolution 9 whose `lc_class` is the mode for
-  the cell. Never sum or average it.
+  categorical raster whose hex gives each cell's most common class. Never sum or
+  average the class.
 - **Ramsar Wetlands** (`wetlands-ramsar`), the Ramsar Convention's own list of
   wetlands of international importance (2,551 sites), separate from the Ramsar
   designations in WDPA. Use it for the Ramsar list itself, and WDPA for Ramsar sites as
@@ -70,8 +62,8 @@ outside the network; and the gap between today's coverage and 30%.
 ## Coverage and population
 
 WDPA and WD-OECM include marine areas, so land coverage needs a land mask:
-`cgls-lc100-2019`, where a cell is land unless its `lc_class` is 0, 80 or 200 (no
-data, permanent water, open sea).
+`cgls-lc100-2019`, where a cell is land unless its class is 0, 80 or 200 (no data,
+permanent water, open sea).
 
 ## Data this app does not have
 
@@ -106,10 +98,4 @@ stored range layer.
 - Report the ensemble's cross-validated AUC and the suitable area. Suitability is
   relative habitat suitability from presence-only data: the metrics compare presences
   with background points, not true absences, so it is not a confirmed distribution.
-- The predictions parquet is an H3 table with an `h<res>` column at the fit's
-  resolution (usually `h8`), `suitability` and `suitable`; read it by its `s3://` path.
-  It covers land cells only, so it needs no land mask. To relate a range to protected
-  areas, join it to the WDPA and WD-OECM hex on the matching H3 column, with the
-  protected-area side restricted to the range's `h0` partitions
-  (`WHERE h0 IN (SELECT DISTINCT h3_cell_to_parent(h8, 0)::BIGINT FROM pred)`);
-  without that the query scans the global hex and takes minutes.
+- A model's predictions cover land cells only, so they need no land mask.
