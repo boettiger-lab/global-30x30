@@ -21,25 +21,7 @@
     "transcription_model": {
       "value": "gemma"
     },
-    "default_endpoint": "https://openrouter.ai/api/v1",
-    "models": [
-      {
-        "value": "anthropic/claude-sonnet-5",
-        "label": "Claude Sonnet 5"
-      },
-      {
-        "value": "qwen/qwen3-235b-a22b",
-        "label": "Qwen3 235B"
-      },
-      {
-        "value": "moonshotai/kimi-k2",
-        "label": "Kimi K2"
-      },
-      {
-        "value": "google/gemini-2.5-flash",
-        "label": "Gemini Flash"
-      }
-    ]
+    "default_endpoint": "https://openrouter.ai/api/v1"
   },
   "welcome": {
     "message": "Hi! I can help you explore the spatial and social context of the Kunming-Montreal 30×30 target (Target 3 of the Global Biodiversity Framework). Try asking:",
