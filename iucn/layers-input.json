@@ -9,7 +9,6 @@
     "search_box": false
   },
   "sidebar": {
-    "enabled": true
   },
   "header": {
     "enabled": true,
@@ -49,7 +48,7 @@
   },
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -60,7 +59,7 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -171,7 +170,7 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/charts.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/charts.js",
       "options": {
         "charts": [
           {
@@ -207,7 +206,7 @@
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/hex.js",
     {
       "url": "species.js",
       "options": {
