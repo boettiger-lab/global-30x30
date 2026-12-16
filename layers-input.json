@@ -6,8 +6,7 @@
     "provider": "nominatim",
     "search_box": false
   },
-  "sidebar": {
-  },
+  "sidebar": {},
   "view": {
     "center": [
       0,
@@ -505,6 +504,36 @@
     {
       "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
       "options": {}
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/sdm.js",
+      "options": {
+        "methods_url": "https://schmidtdse.github.io/hexsdm/",
+        "gbif": {
+          "index": "s3://public-gbif/2026-09/species-h0-index.parquet",
+          "hex": "s3://public-gbif/2026-09/hex/h0=*/data_0.parquet"
+        },
+        "obis": {
+          "hex": "s3://public-obis/2026-09-09/hex/h0=*/data_0.parquet"
+        },
+        "land": "s3://public-bioclimate/chelsa-2-1/baseline-1981-2010/hex/h0=*/data_0.parquet",
+        "iucn": {
+          "hex": "s3://public-iucn/iucn-ranges-2025/hex/h0=*/data_0.parquet",
+          "index": "s3://public-iucn/iucn-ranges-2025/species-h0-index.parquet",
+          "taxonomy": "s3://public-iucn/taxonomy/iucn-taxonomy.parquet"
+        },
+        "protected_areas": [
+          {
+            "label": "Protected areas (WDPA)",
+            "hex": "s3://public-wdpa/wdpa/hex/h0=*/data_0.parquet"
+          },
+          {
+            "label": "OECMs (WD-OECM)",
+            "hex": "s3://public-wdpa/wdoecm-may-2026/hex/h0=*/data_0.parquet"
+          }
+        ],
+        "protected_label": "In protected areas or OECMs"
+      }
     }
   ],
   "export": true
