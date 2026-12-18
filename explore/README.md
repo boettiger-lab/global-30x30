@@ -50,7 +50,8 @@ Threatened species takes 50–60 s for Brazil, California and the Serengeti alik
 IUCN range hex is partitioned by `h0` but not sorted by place within a partition, so
 any area reads whole partitions: about 33 s to find the ranges in the area and 20 s
 for those species' whole ranges. A summary of the ranges by coarse cell, sorted by
-place, would bring this to a few seconds. The section is not computed for the World.
+place, would bring this to a few seconds (SchmidtDSE/geo-workflows#1181). The section is not
+computed for the World.
 
 ## Methods
 

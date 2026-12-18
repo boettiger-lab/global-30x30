@@ -246,7 +246,7 @@ export default {
                     e.preventDefault();
                     // glen v5.7.0 drops the first choice of a search kind not yet
                     // opened: it marks the kind's empty list loaded without choosing
-                    // again. A second call then looks the species up.
+                    // again (SchmidtDSE/glen#628). A second call then looks the species up.
                     const pick = () => ctx.report.choose(a.dataset.id, { kind: 'species', source: 'table' });
                     const r = pick();
                     if (r?.pending && !r.promise) pick();
