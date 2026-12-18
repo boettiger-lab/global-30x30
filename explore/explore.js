@@ -154,6 +154,17 @@ const CSS = `
 .iucn-about { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; }
 .iucn-about .iucn-source { font-size: 11px; color: var(--text-3, #888); }
 `;
+const LIST_CSS = `
+.iucn-list-summary { font-size: 13px; line-height: 1.45; margin: 0 0 8px; }
+.iucn-list { width: 100%; table-layout: auto; }
+.iucn-list td { vertical-align: top; }
+.iucn-list td:first-child { overflow-wrap: anywhere; }
+.iucn-list .num { text-align: right; white-space: nowrap; }
+.iucn-list .iucn-sub { font-size: 11px; color: var(--text-2, #555); }
+.iucn-list .iucn-cat { font-size: 11px; padding: 1px 6px; }
+.iucn-pick { font-weight: 600; }
+.iucn-more { margin-top: 8px; }
+`;
 
 export default {
     name: 'global-30x30-explore',
@@ -193,6 +204,61 @@ export default {
                 return data?.wiki ? [{ label: 'Wikipedia summary', value: data.wiki.text }] : [];
             },
             css: CSS,
+        });
+
+        // The threatened species of a region, one row each. A species' name
+        // chooses it as the subject; its link opens it on a page of its own.
+        ctx.cardType('species-list', {
+            render(el, card, rows, { escapeHtml: esc }) {
+                if (!rows?.length) {
+                    el.innerHTML = '<p class="report-card-empty">No threatened species has a range here.</p>';
+                    return;
+                }
+                const shown = Number(card.limit) || 15;
+                const counts = ['CR', 'EN', 'VU'].map(c => [c, rows.filter(r => r.cat === c).length]);
+                const only = rows.filter(r => Number(r.share) >= 0.995).length;
+                const num = v => Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 });
+                const pct = v => `${(100 * Number(v)).toLocaleString(undefined, { maximumFractionDigits: Number(v) < 0.01 ? 1 : 0 })}%`;
+                const badge = c => { const k = CATEGORIES[c]; return k ? `<span class="iucn-cat" title="${esc(k[0])}" style="background:${k[1]};color:${k[2]}">${esc(c)}</span>` : esc(c || ''); };
+                const row = r => {
+                    const cls = r.class && r.class !== 'nan' ? r.class : '';
+                    const sub = [r.common ? `<i>${esc(r.name)}</i>` : '', esc(cls)].filter(Boolean).join(' · ');
+                    return `<tr>
+                    <td><a class="iucn-pick" href="?subject=species:${encodeURIComponent(r.id)}" data-id="${esc(String(r.id))}">${esc(r.common || r.name)}</a>${sub ? `<div class="iucn-sub">${sub}</div>` : ''}</td>
+                    <td>${badge(r.cat)}</td>
+                    <td class="num">${num(r.area_km2)}</td>
+                    <td class="num">${pct(r.share)}</td></tr>`;
+                };
+                const draw = n => {
+                    el.innerHTML = `<p class="iucn-list-summary">${num(rows.length)} threatened species have part of their range here: ${counts.map(([c, k]) => `${num(k)} ${esc(CATEGORIES[c][0].toLowerCase())}`).join(', ')}. ${num(only)} of them are found nowhere else.</p>
+                    <div class="report-table-wrap"><table class="report-table iucn-list"><thead><tr>
+                        <th scope="col">Species</th><th scope="col"><abbr title="IUCN Red List category">Cat.</abbr></th><th scope="col" class="num" title="Area of the range in this area">km² here</th><th scope="col" class="num" title="Share of the species' whole range that lies in this area">Share</th>
+                    </tr></thead><tbody>${rows.slice(0, n).map(row).join('')}</tbody></table></div>
+                    ${rows.length > n ? `<button type="button" class="iucn-more">Show all ${num(rows.length)}</button>` : ''}`;
+                    el.querySelector('.iucn-more')?.addEventListener('click', () => draw(rows.length));
+                };
+                draw(shown);
+                if (el.dataset.iucnPick) return;
+                el.dataset.iucnPick = '1';
+                el.addEventListener('click', e => {
+                    const a = e.target.closest?.('a.iucn-pick');
+                    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ctx.report) return;
+                    e.preventDefault();
+                    // glen v5.7.0 drops the first choice of a search kind not yet
+                    // opened: it marks the kind's empty list loaded without choosing
+                    // again. A second call then looks the species up.
+                    const pick = () => ctx.report.choose(a.dataset.id, { kind: 'species', source: 'table' });
+                    const r = pick();
+                    if (r?.pending && !r.promise) pick();
+                });
+            },
+            describe(card, rows) {
+                return (rows || []).slice(0, 25).map(r => ({
+                    label: `${r.common || r.name} (${r.name}, ${r.cat})`,
+                    value: `${Math.round(r.area_km2).toLocaleString()} km², ${(100 * r.share).toFixed(1)}% of its range`,
+                }));
+            },
+            css: LIST_CSS,
         });
 
         // The range, its protected cells, its area of habitat and the records

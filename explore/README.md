@@ -11,7 +11,10 @@ the reverse.
 - **Region:** the World (the default), a country, a province or state, a protected
   area, or a drawn or uploaded area. Protection gives the share of its land in
   protected areas and OECMs against the 30% target of the Global Biodiversity
-  Framework. A protected area shows its WDPA record.
+  Framework. Threatened species lists the critically endangered, endangered and
+  vulnerable species whose ranges reach into the area, with the share of each
+  species' whole range that lies there; a species' name opens it as the subject.
+  A protected area shows its WDPA record.
 
 A link keeps the choice: `?subject=species:12520`, `?subject=country:BR`,
 `?subject=province:US-CA`, `?subject=pa:916`.
@@ -23,7 +26,7 @@ Species and Region as separate sidebar tabs.
 | File | Purpose |
 |---|---|
 | `../layers-input.json` | `tokens`, `subject` (the kinds), `report`, `sections` and the controls |
-| `explore.js` | The species card, the species layers on the map, and the `{{RES}}` token |
+| `explore.js` | The species card, the threatened species list, the species layers on the map, and the `{{RES}}` token |
 | `region/*.sql` | The Region sections' queries |
 
 ## Region kinds
@@ -43,6 +46,11 @@ dataset to the area with `SEMI JOIN cells ON h3_cell_to_parent(x.h8, {{RES}}) = 
 
 Measured live on the duckdb-geo MCP server, the Protection section takes about 30 s
 for the World, 7–9 s for Brazil and a few seconds for a province or protected area.
+Threatened species takes 50–60 s for Brazil, California and the Serengeti alike. The
+IUCN range hex is partitioned by `h0` but not sorted by place within a partition, so
+any area reads whole partitions: about 33 s to find the ranges in the area and 20 s
+for those species' whole ranges. A summary of the ranges by coarse cell, sorted by
+place, would bring this to a few seconds. The section is not computed for the World.
 
 ## Methods
 
@@ -57,6 +65,16 @@ count once. Strict protection is IUCN categories Ia, Ib and II. OECMs count only
 "Protected areas and OECMs" chosen, and only where no protected area is. In the
 category chart each cell counts once, at the strictest category among the sites that
 cover it.
+
+Threatened species are those the IUCN Red List (2025) assesses as critically
+endangered, endangered or vulnerable, with a range map, counted where they are
+extant, probably or possibly extant (as the Range control sets) and native or
+reintroduced. Each range is stored at its own H3 resolution (8, 6 or 5) and is
+matched at that resolution to the area's land cells summed to it, so a coarse range
+counts only the land of the area inside its cells. The share of range divides that
+area by the area of the species' whole range at the same resolution; a species with
+a share of at least 99.5% is counted as found nowhere else. Because the area is land
+only, a marine species' share counts only its coastal cells.
 
 A species' protected share counts resolution 8 cells that any protected area touches,
 which the region sections, weighting by cover, do not; for small protected areas the

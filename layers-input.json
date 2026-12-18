@@ -1898,6 +1898,33 @@
         }
       ],
       "method": "Shares are of the area's land: Overture Maps divisions (February 2026) on H3 resolution 8 cells of about 0.7 km², or resolution 6 cells of about 36 km² for the World, whose coastal cells take in some sea. Protected areas are WDPA sites (June 2026) that are not proposed and not UNESCO-MAB biosphere reserves, as for a species. They are counted on resolution 9 cells, each weighted by the largest share of it any site covers, so overlapping sites count once. Strict protection is IUCN categories Ia, Ib and II. OECMs count only with \"Protected areas and OECMs\" chosen, and only where no protected area is. Each cell counts once in the category chart, at the strictest category that covers it."
+    },
+    {
+      "id": "area_species",
+      "label": "Threatened species",
+      "color": "#c62828",
+      "when": {
+        "kind": [
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "The threatened species whose IUCN ranges reach into the area. The share of range says how much of each species' whole range lies here, so a species with a high share depends on this place.",
+      "queries": {
+        "species": {
+          "file": "explore/region/species.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "species-list",
+          "query": "species",
+          "limit": 15
+        }
+      ],
+      "method": "Species are those the IUCN Red List (2025) assesses as critically endangered, endangered or vulnerable, with a range map. Their ranges count where the species is extant, probably extant or possibly extant (as the Range control sets) and native or reintroduced. Each range is matched at its own H3 resolution (8, 6 or 5) to the area's land cells, so a coarse range counts only the land of the area inside its cells. The share of range divides that area by the area of the species' whole range at the same resolution. Choose a species to see its own sections. This section is not computed for the World."
     }
   ]
 }
