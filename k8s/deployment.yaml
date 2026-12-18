@@ -36,6 +36,7 @@ spec:
           cp /tmp/repo/layers-input.json /usr/share/nginx/html/
           cp /tmp/repo/system-prompt.md /usr/share/nginx/html/
           cp -r /tmp/repo/sdm /usr/share/nginx/html/
+          cp -r /tmp/repo/explore /usr/share/nginx/html/
           cp -r /tmp/repo/iucn /usr/share/nginx/html/
           # The shared nginx snippets (glen-ops#340): glen-template's nginx-v5, fetched
           # by commit, since anyone who can push to glen-template can move a tag (glen-ops#365).
@@ -69,8 +70,6 @@ spec:
           value: "https://duckdb-mcp.nrp-nautilus.io/tiles/"
         - name: APP_NGINX_VARS
           value: '${SDM_AUTH_TOKEN}'
-        - name: CONFIG_JSON_COPIES
-          value: '/usr/share/nginx/html/iucn/config.json'
         # Same-origin MCP path: nginx proxies it to the shared server and
         # attaches the bearer token, so the browser never holds the token
         # (geo-query#453). Absolute, because GLEN does new URL(mcp_url).

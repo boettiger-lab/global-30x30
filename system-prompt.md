@@ -99,3 +99,22 @@ stored range layer.
   relative habitat suitability from presence-only data: the metrics compare presences
   with background points, not true absences, so it is not a confirmed distribution.
 - A model's predictions cover land cells only, so they need no land mask.
+
+## The Explore tab
+
+- The Explore tab shows one subject at a time: a species, or a region (the World, a
+  country, a province or state, a protected area, or a drawn or uploaded area). Report
+  its numbers as the tab gives them; do not recompute them by another method, which
+  would contradict the tab.
+- A species' range is the range of its current Red List `id_no` in the IUCN taxonomy
+  table. 337 names also have an older, superseded `id_no`, usually from before a
+  species split; never merge ranges by name.
+- Protected means a WDPA site that is not proposed and is not a UNESCO-MAB biosphere
+  reserve, for species and regions alike. Strict protection is IUCN categories Ia, Ib
+  and II. OECMs count only when the reader chooses "Protected areas and OECMs".
+- The species protection score follows Jetz et al. (2022) on the IUCN range. Map of Life
+  computes it on habitat-refined ranges, so its numbers differ; say so if a reader
+  compares them.
+- IUCN range maps are expert drawn and coarse, and GBIF records reflect where people
+  looked as much as where a species lives. Do not reproduce IUCN range polygons for
+  download; the IUCN terms of use do not allow redistribution.
