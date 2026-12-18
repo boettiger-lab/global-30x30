@@ -1278,7 +1278,10 @@
     "PROVINCES_HEX": "s3://public-overturemaps/2026-02-18.0/regions/hex/h0=*/data_0.parquet",
     "WDPA": "s3://public-wdpa/wdpa.parquet",
     "WDPA_COUNTED": "STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'",
-    "POPULATION_HEX": "s3://public-population/ghs-pop-2020/hex/h0=*/data_0.parquet"
+    "POPULATION_HEX": "s3://public-population/ghs-pop-2020/hex/h0=*/data_0.parquet",
+    "ECOREGIONS": "s3://public-ecoregion/ecoregion.parquet",
+    "ECOREGION_HEX": "s3://public-ecoregion/ecoregion/hex/h0=*/data_0.parquet",
+    "LAND_COVER": "s3://public-land-cover/cgls-lc100-2019/hex-fractions/h0=*/data_0.parquet"
   },
   "subject": {
     "label": "Subject",
@@ -2029,6 +2032,57 @@
         }
       ],
       "method": "Population is GHS-POP 2020 from the Global Human Settlement Layer (JRC, release R2023A), apportioned by area to H3 resolution 9 cells of about 0.1 km². A cell's people count inside protected areas in proportion to the share of the cell that sites cover, so people are taken to be spread evenly within each cell. Protected areas and OECMs follow the rules of the Protection section. Density divides the population by the area's land."
+    },
+    {
+      "id": "area_ecosystems",
+      "label": "Ecosystems",
+      "color": "#2e7d32",
+      "when": {
+        "kind": [
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "How well the area's protected areas represent its ecosystems. Target 3 asks for protection that is ecologically representative, so each ecoregion and each kind of land cover is shown with its own protected share.",
+      "queries": {
+        "ecoregions": {
+          "file": "explore/region/ecoregions.sql"
+        },
+        "land_cover": {
+          "file": "explore/region/land_cover.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "ecoregion-list",
+          "query": "ecoregions",
+          "title": "Ecoregions",
+          "limit": 15
+        },
+        {
+          "type": "bar",
+          "query": "land_cover",
+          "title": "Land cover by protection",
+          "category": "cover",
+          "format": "pct",
+          "stacked": true,
+          "series": [
+            {
+              "field": "protected_of_land",
+              "label": "Protected",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "unprotected_of_land",
+              "label": "Unprotected",
+              "color": "#e6e6e0"
+            }
+          ]
+        }
+      ],
+      "method": "Ecoregions are the WWF Terrestrial Ecoregions of the World (Dinerstein et al. 2017), 847 ecoregions in 14 biomes, on H3 resolution 8 cells; a cell on the border of two ecoregions is given to one. Land cover is Copernicus CGLS-LC100 for 2019, as the share of each resolution 9 cell in each class; forest joins the open and closed forest classes, and water and open sea are left out. Protection follows the rules of the Protection section. A class's protected area weights each cell's class area by the share of the cell that sites cover. Each bar's length is the class's share of the area's land, and its blue part is the protected share of the land. This section is not computed for the World."
     }
   ]
 }

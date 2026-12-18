@@ -15,7 +15,9 @@ the reverse.
   vulnerable species whose ranges reach into the area, with the share of each
   species' whole range that lies there; a species' name opens it as the subject.
   People gives the population and the share of it living in protected areas and
-  OECMs, beside the share of the land.
+  OECMs, beside the share of the land. Ecosystems lists the area's ecoregions with
+  the protected share of each, against the 30% mark, and its land cover classes
+  with their protected parts.
   A protected area shows its WDPA record.
 
 A link keeps the choice: `?subject=species:12520`, `?subject=country:BR`,
@@ -28,7 +30,7 @@ Species and Region as separate sidebar tabs.
 | File | Purpose |
 |---|---|
 | `../layers-input.json` | `tokens`, `subject` (the kinds), `report`, `sections` and the controls |
-| `explore.js` | The species card, the threatened species list, the species layers on the map, and the `{{RES}}` token |
+| `explore.js` | The species card, the threatened species and ecoregion lists, the species layers on the map, and the `{{RES}}` token |
 | `region/*.sql` | The Region sections' queries |
 
 ## Region kinds
@@ -48,6 +50,9 @@ dataset to the area with `SEMI JOIN cells ON h3_cell_to_parent(x.h8, {{RES}}) = 
 
 Measured live on the duckdb-geo MCP server, the Protection section takes about 30 s
 for the World, 7–9 s for Brazil and a few seconds for a province or protected area.
+Ecosystems takes about 10 s for its ecoregions and up to 50 s for a country's land
+cover, which reads every land cover fraction in the area; on the World the two take
+100 s and 240 s, so the section is not computed for the World.
 People takes about 22 s for the World and 6–18 s for a country, province or
 protected area. Threatened species takes 50–60 s for Brazil, California and the Serengeti alike. The
 IUCN range hex is partitioned by `h0` but not sorted by place within a partition, so
@@ -79,6 +84,14 @@ counts only the land of the area inside its cells. The share of range divides th
 area by the area of the species' whole range at the same resolution; a species with
 a share of at least 99.5% is counted as found nowhere else. Because the area is land
 only, a marine species' share counts only its coastal cells.
+
+Ecoregions are the WWF Terrestrial Ecoregions of the World (2017), 847 ecoregions in
+14 biomes, on H3 resolution 8 cells; a cell where two ecoregions meet is given to the
+one with the lower `ECO_ID`. An ecoregion's protected share is that of its part of the
+area. Land cover is Copernicus CGLS-LC100 for 2019, as the share of each resolution 9
+cell in each class; the forest classes are joined, and water and open sea are left
+out. A class's protected area weights each cell's class area by the share of the cell
+that sites cover, which takes the classes to be spread evenly within a cell.
 
 Population is GHS-POP 2020 (JRC Global Human Settlement Layer, release R2023A),
 apportioned by area to H3 resolution 9 cells. A cell's people count inside protected

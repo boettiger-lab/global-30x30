@@ -165,6 +165,17 @@ const LIST_CSS = `
 .iucn-pick { font-weight: 600; }
 .iucn-more { margin-top: 8px; }
 `;
+const ECO_CSS = `
+.eco-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: baseline; }
+.eco-bar-cell { width: 34%; min-width: 70px; }
+.eco-bar { position: relative; display: flex; height: 10px; background: #e6e6e0; border-radius: 2px; margin-top: 4px; }
+.eco-strict { background: #e8a33d; }
+.eco-other { background: #5b8cc0; }
+.eco-bar .eco-target { position: absolute; left: 30%; top: -3px; bottom: -3px; width: 2px; background: #333; }
+.eco-key { font-weight: normal; font-size: 11px; white-space: nowrap; }
+.eco-key span { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 6px; }
+.eco-note { font-size: 11px; color: var(--text-2, #555); margin: 6px 0 0; }
+`;
 
 export default {
     name: 'global-30x30-explore',
@@ -259,6 +270,48 @@ export default {
                 }));
             },
             css: LIST_CSS,
+        });
+
+        // The ecoregions of a region, one row each, with a bar for the share
+        // of each that is protected within the region and a mark at 30%.
+        ctx.cardType('ecoregion-list', {
+            render(el, card, rows, { escapeHtml: esc }) {
+                if (!rows?.length) {
+                    el.innerHTML = '<p class="report-card-empty">No ecoregion covers this area.</p>';
+                    return;
+                }
+                const num = v => Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 });
+                const pct = v => `${(100 * Number(v)).toLocaleString(undefined, { maximumFractionDigits: Number(v) < 0.1 ? 1 : 0 })}%`;
+                const biomes = new Set(rows.map(r => r.biome)).size;
+                const met = rows.filter(r => Number(r.protected) >= 0.3);
+                const metShare = met.reduce((a, r) => a + Number(r.share), 0);
+                const shown = Number(card.limit) || 15;
+                const row = r => {
+                    const p = Math.min(1, Number(r.protected) || 0), st = Math.min(p, Number(r.strict) || 0);
+                    return `<tr>
+                    <td><span class="eco-dot" style="background:${esc(/^#[0-9a-f]{6}$/i.test(r.color || '') ? r.color : '#999')}"></span>${esc(r.name)}<div class="iucn-sub">${esc(r.biome)}</div></td>
+                    <td class="num">${num(r.area_km2)}</td>
+                    <td class="eco-bar-cell"><div class="eco-bar" title="${pct(st)} strict, ${pct(p)} in all"><span class="eco-strict" style="width:${100 * st}%"></span><span class="eco-other" style="width:${100 * (p - st)}%"></span><i class="eco-target"></i></div></td>
+                    <td class="num">${pct(p)}</td></tr>`;
+                };
+                const draw = n => {
+                    el.innerHTML = `<p class="iucn-list-summary">The area spans ${num(rows.length)} ecoregion${rows.length === 1 ? '' : 's'} in ${num(biomes)} biome${biomes === 1 ? '' : 's'}. In ${num(met.length)} of them at least 30% of their part of the area is protected, and these cover ${pct(metShare)} of the area.</p>
+                    <div class="report-table-wrap"><table class="report-table iucn-list"><thead><tr>
+                        <th scope="col">Ecoregion</th><th scope="col" class="num">km² here</th><th scope="col"><span class="eco-key"><span class="eco-strict"></span>Strict <span class="eco-other"></span>Other</span></th><th scope="col" class="num">Protected</th>
+                    </tr></thead><tbody>${rows.slice(0, n).map(row).join('')}</tbody></table></div>
+                    <p class="eco-note">The mark on each bar is at 30%.</p>
+                    ${rows.length > n ? `<button type="button" class="iucn-more">Show all ${num(rows.length)}</button>` : ''}`;
+                    el.querySelector('.iucn-more')?.addEventListener('click', () => draw(rows.length));
+                };
+                draw(shown);
+            },
+            describe(card, rows) {
+                return (rows || []).slice(0, 25).map(r => ({
+                    label: `${r.name} (${r.biome})`,
+                    value: `${Math.round(r.area_km2).toLocaleString()} km² here, ${(100 * r.protected).toFixed(1)}% protected, ${(100 * r.strict).toFixed(1)}% strict`,
+                }));
+            },
+            css: ECO_CSS,
         });
 
         // The range, its protected cells, its area of habitat and the records
