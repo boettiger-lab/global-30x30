@@ -79,6 +79,41 @@
       ]
     },
     {
+      "collection_id": "ebsa-2023",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/collection.json",
+      "assets": [
+        {
+          "id": "ebsa-2023-pmtiles",
+          "display_name": "Ecologically or Biologically Significant Marine Areas (EBSAs)",
+          "group": "Protected & Conserved Areas",
+          "visible": false,
+          "tooltip_fields": [
+            "NAME",
+            "Workshop",
+            "AREA_MW_KM"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "mpa-candidates",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/mpa-candidates/collection.json",
+      "assets": [
+        {
+          "id": "mpa-candidates-pmtiles",
+          "display_name": "High Seas MPA Candidates",
+          "group": "Protected & Conserved Areas",
+          "visible": false,
+          "tooltip_fields": [
+            "MPA",
+            "Status",
+            "Area",
+            "BBNJlead"
+          ]
+        }
+      ]
+    },
+    {
       "collection_id": "landmark-iplc-poly",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-indigenous/landmark/iplc-poly-stac.json",
       "assets": [
@@ -141,6 +176,25 @@
       ]
     },
     {
+      "collection_id": "landmark-indicative-poly",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-indigenous/landmark/indicative-poly/collection.json",
+      "assets": [
+        {
+          "id": "indicative-poly-pmtiles",
+          "display_name": "Indicative Indigenous & Community Lands (LandMark)",
+          "group": "Indigenous & Community Lands",
+          "visible": false,
+          "tooltip_fields": [
+            "name",
+            "identity",
+            "country",
+            "category",
+            "form_rec"
+          ]
+        }
+      ]
+    },
+    {
       "collection_id": "wwf-ecoregions-2017",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-ecoregion/wwf-ecoregions-2017/stac-collection.json",
       "assets": [
@@ -154,6 +208,139 @@
             "BIOME_NAME",
             "REALM",
             "NNH_NAME"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "iucn-species-richness",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/collection.json",
+      "assets": [
+        {
+          "id": "combined-sr-cog",
+          "display_name": "IUCN Species Richness (2025)",
+          "group": "Biodiversity Context",
+          "visible": false,
+          "versions": [
+            {
+              "label": "All taxa",
+              "asset_id": "combined-sr-cog"
+            },
+            {
+              "label": "All taxa, threatened",
+              "asset_id": "combined-thr-sr-cog"
+            },
+            {
+              "label": "All taxa, range-weighted",
+              "asset_id": "combined-rwr-cog"
+            },
+            {
+              "label": "All taxa, threatened, range-weighted",
+              "asset_id": "combined-thr-rwr-cog"
+            },
+            {
+              "label": "Amphibians",
+              "asset_id": "amphibians-sr-cog"
+            },
+            {
+              "label": "Birds",
+              "asset_id": "birds-sr-cog"
+            },
+            {
+              "label": "Mammals",
+              "asset_id": "mammals-sr-cog"
+            },
+            {
+              "label": "Reptiles",
+              "asset_id": "reptiles-sr-cog"
+            },
+            {
+              "label": "Freshwater fish",
+              "asset_id": "fw-fish-sr-cog"
+            },
+            {
+              "label": "Amphibians, threatened",
+              "asset_id": "amphibians-thr-sr-cog"
+            },
+            {
+              "label": "Birds, threatened",
+              "asset_id": "birds-thr-sr-cog"
+            },
+            {
+              "label": "Mammals, threatened",
+              "asset_id": "mammals-thr-sr-cog"
+            },
+            {
+              "label": "Reptiles, threatened",
+              "asset_id": "reptiles-thr-sr-cog"
+            },
+            {
+              "label": "Freshwater fish, threatened",
+              "asset_id": "fw-fish-thr-sr-cog"
+            },
+            {
+              "label": "Marine species",
+              "asset_id": "marine-sr-cog"
+            },
+            {
+              "label": "Marine species, threatened",
+              "asset_id": "marine-thr-sr-cog"
+            },
+            {
+              "label": "Marine mammals",
+              "asset_id": "marine-mammal-sr-cog"
+            },
+            {
+              "label": "Marine mammals, threatened",
+              "asset_id": "marine-mammal-thr-sr-cog"
+            }
+          ],
+          "default_version": "All taxa",
+          "legend_label": "species"
+        }
+      ]
+    },
+    {
+      "collection_id": "lumbierres-habitat-2021",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-iucn/lumbierres-habitat-2021/collection.json",
+      "assets": [
+        {
+          "id": "lumbierres-habitat-2021-cog",
+          "display_name": "IUCN Habitat Classes (Lumbierres 2021)",
+          "group": "Biodiversity Context",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "collection_id": "meow",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/meow/collection.json",
+      "assets": [
+        {
+          "id": "ecoregions-pmtiles",
+          "display_name": "Marine Ecoregions (MEOW)",
+          "group": "Biodiversity Context",
+          "visible": false,
+          "tooltip_fields": [
+            "ECOREGION",
+            "PROVINCE",
+            "REALM"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "longhurst",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/longhurst/collection.json",
+      "assets": [
+        {
+          "id": "provinces-pmtiles",
+          "display_name": "Longhurst Biogeochemical Provinces",
+          "group": "Biodiversity Context",
+          "visible": false,
+          "tooltip_fields": [
+            "ProvCode",
+            "ProvDescr"
           ]
         }
       ]
@@ -433,6 +620,395 @@
       ]
     },
     {
+      "collection_id": "tree-cover-loss",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-forest-change/tree-cover-loss/collection.json",
+      "assets": [
+        {
+          "id": "tree-cover-2000-cog",
+          "display_name": "Tree Cover 2000 (Hansen)",
+          "group": "Ecosystems & Freshwater",
+          "visible": false,
+          "legend_label": "percent"
+        },
+        {
+          "id": "loss-year-cog",
+          "display_name": "Tree Cover Loss 2001–2025 (Hansen)",
+          "group": "Ecosystems & Freshwater",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "collection_id": "glwd",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/glwd/collection.json",
+      "assets": [
+        {
+          "id": "glwd-main-class-cog",
+          "display_name": "Lakes & Wetlands (GLWD v2)",
+          "group": "Ecosystems & Freshwater",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "collection_id": "iho",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/iho/collection.json",
+      "assets": [
+        {
+          "id": "eez-pmtiles",
+          "display_name": "Exclusive Economic Zones (EEZ)",
+          "group": "Marine Boundaries",
+          "visible": false,
+          "tooltip_fields": [
+            "GEONAME",
+            "POL_TYPE",
+            "SOVEREIGN1"
+          ]
+        },
+        {
+          "id": "high-seas-pmtiles",
+          "display_name": "High Seas",
+          "group": "Marine Boundaries",
+          "visible": false,
+          "tooltip_fields": [
+            "name",
+            "area_km2"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "ecs",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ecs/collection.json",
+      "assets": [
+        {
+          "id": "ecs-pmtiles",
+          "display_name": "Extended Continental Shelf",
+          "group": "Marine Boundaries",
+          "visible": false,
+          "tooltip_fields": [
+            "GEONAME",
+            "POL_TYPE",
+            "SOVEREIGN1"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "rfmo",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/rfmo/collection.json",
+      "assets": [
+        {
+          "id": "rfb-pmtiles",
+          "display_name": "Regional Fisheries Bodies (FAO)",
+          "group": "Marine Boundaries",
+          "visible": false,
+          "tooltip_fields": [
+            "RFB",
+            "AREATYPE"
+          ]
+        },
+        {
+          "id": "vme-pmtiles",
+          "display_name": "Vulnerable Marine Ecosystem Closures (FAO)",
+          "group": "Marine Boundaries",
+          "visible": false,
+          "tooltip_fields": [
+            "LOCAL_NAME",
+            "OWNER",
+            "YEAR"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "global-mangrove-watch",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-wetlands/global-mangrove-watch-v4-1-12/collection.json",
+      "assets": [
+        {
+          "id": "gmw-extent-2025-pmtiles",
+          "display_name": "Mangroves (Global Mangrove Watch)",
+          "group": "Coastal & Marine Ecosystems",
+          "visible": false,
+          "tooltip_fields": [
+            "cntry_name",
+            "year"
+          ],
+          "versions": [
+            {
+              "label": "2025",
+              "asset_id": "gmw-extent-2025-pmtiles"
+            },
+            {
+              "label": "2020",
+              "asset_id": "gmw-extent-2020-pmtiles"
+            },
+            {
+              "label": "2015",
+              "asset_id": "gmw-extent-2015-pmtiles"
+            },
+            {
+              "label": "2010",
+              "asset_id": "gmw-extent-2010-pmtiles"
+            },
+            {
+              "label": "2005",
+              "asset_id": "gmw-extent-2005-pmtiles"
+            },
+            {
+              "label": "2000",
+              "asset_id": "gmw-extent-2000-pmtiles"
+            },
+            {
+              "label": "1995",
+              "asset_id": "gmw-extent-1995-pmtiles"
+            },
+            {
+              "label": "1990",
+              "asset_id": "gmw-extent-1990-pmtiles"
+            },
+            {
+              "label": "1985",
+              "asset_id": "gmw-extent-1985-pmtiles"
+            }
+          ],
+          "default_version": "2025"
+        }
+      ]
+    },
+    {
+      "collection_id": "unep-wcmc-coral-reefs",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-coral-reefs/unep-wcmc-coral-reefs/polygons/collection.json",
+      "assets": [
+        {
+          "id": "polygons-pmtiles",
+          "display_name": "Coral Reefs (UNEP-WCMC)",
+          "group": "Coastal & Marine Ecosystems",
+          "visible": false,
+          "tooltip_fields": [
+            "NAME",
+            "DATA_TYPE",
+            "GIS_AREA_K"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "unep-wcmc-seagrass",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-seagrass/unep-wcmc-seagrass/polygons/collection.json",
+      "assets": [
+        {
+          "id": "polygons-pmtiles",
+          "display_name": "Seagrass Records (UNEP-WCMC)",
+          "group": "Coastal & Marine Ecosystems",
+          "visible": false,
+          "tooltip_fields": [
+            "scientific",
+            "FAMILY",
+            "AREA_SQKM"
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "seagrass-peng-2026",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-coastal/seagrass-peng-2026/collection.json",
+      "assets": [
+        {
+          "id": "seagrass-2023-2024-cog",
+          "display_name": "Seagrass Extent, 10 m (Peng 2026)",
+          "group": "Coastal & Marine Ecosystems",
+          "visible": false,
+          "versions": [
+            {
+              "label": "2023–2024",
+              "asset_id": "seagrass-2023-2024-cog"
+            },
+            {
+              "label": "2019–2020",
+              "asset_id": "seagrass-2019-2020-cog"
+            }
+          ],
+          "default_version": "2023–2024"
+        }
+      ]
+    },
+    {
+      "collection_id": "tidal-marsh-2020",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-coastal/tidal-marsh-2020/collection.json",
+      "assets": [
+        {
+          "id": "tidal-marsh-2020-cog",
+          "display_name": "Tidal Marshes 2020",
+          "group": "Coastal & Marine Ecosystems",
+          "visible": false,
+          "legend_classes": [
+            {
+              "value": 1,
+              "label": "Tidal marsh",
+              "color": "#2C7FB8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "tidal-wetland-change",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-coastal/tidal-wetland-change-v1-0-1/collection.json",
+      "assets": [
+        {
+          "id": "loss-cog",
+          "display_name": "Tidal Wetland Change 1999–2019",
+          "group": "Coastal & Marine Ecosystems",
+          "visible": false,
+          "versions": [
+            {
+              "label": "Loss",
+              "asset_id": "loss-cog"
+            },
+            {
+              "label": "Gain",
+              "asset_id": "gain-cog"
+            }
+          ],
+          "default_version": "Loss"
+        }
+      ]
+    },
+    {
+      "collection_id": "human-modification",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-human-modification/collection.json",
+      "assets": [
+        {
+          "id": "ghm-cog",
+          "display_name": "Global Human Modification (gHM)",
+          "group": "Human Pressures",
+          "visible": false,
+          "legend_label": "index (0–1)"
+        }
+      ]
+    },
+    {
+      "collection_id": "gfw-fishing-effort",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-gfw/collection.json",
+      "assets": [
+        {
+          "id": "fishing-effort-cog-2024",
+          "display_name": "Fishing Effort (Global Fishing Watch)",
+          "group": "Human Pressures",
+          "visible": false,
+          "versions": [
+            {
+              "label": "2024",
+              "asset_id": "fishing-effort-cog-2024"
+            },
+            {
+              "label": "2023",
+              "asset_id": "fishing-effort-cog-2023"
+            },
+            {
+              "label": "2022",
+              "asset_id": "fishing-effort-cog-2022"
+            },
+            {
+              "label": "2021",
+              "asset_id": "fishing-effort-cog-2021"
+            },
+            {
+              "label": "2020",
+              "asset_id": "fishing-effort-cog-2020"
+            },
+            {
+              "label": "2019",
+              "asset_id": "fishing-effort-cog-2019"
+            },
+            {
+              "label": "2018",
+              "asset_id": "fishing-effort-cog-2018"
+            },
+            {
+              "label": "2017",
+              "asset_id": "fishing-effort-cog-2017"
+            },
+            {
+              "label": "2016",
+              "asset_id": "fishing-effort-cog-2016"
+            },
+            {
+              "label": "2015",
+              "asset_id": "fishing-effort-cog-2015"
+            },
+            {
+              "label": "2014",
+              "asset_id": "fishing-effort-cog-2014"
+            },
+            {
+              "label": "2013",
+              "asset_id": "fishing-effort-cog-2013"
+            },
+            {
+              "label": "2012",
+              "asset_id": "fishing-effort-cog-2012"
+            }
+          ],
+          "default_version": "2024",
+          "legend_label": "hours"
+        }
+      ]
+    },
+    {
+      "collection_id": "ship-density",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ship-density/collection.json",
+      "assets": [
+        {
+          "id": "ship-density-global-cog",
+          "display_name": "Shipping Density",
+          "group": "Human Pressures",
+          "visible": false,
+          "versions": [
+            {
+              "label": "All vessels",
+              "asset_id": "ship-density-global-cog"
+            },
+            {
+              "label": "Commercial",
+              "asset_id": "ship-density-commercial-cog"
+            },
+            {
+              "label": "Fishing",
+              "asset_id": "ship-density-fishing-cog"
+            },
+            {
+              "label": "Oil and gas",
+              "asset_id": "ship-density-oil-gas-cog"
+            },
+            {
+              "label": "Passenger",
+              "asset_id": "ship-density-passenger-cog"
+            },
+            {
+              "label": "Leisure",
+              "asset_id": "ship-density-leisure-cog"
+            }
+          ],
+          "default_version": "All vessels",
+          "legend_label": "AIS positions"
+        }
+      ]
+    },
+    {
+      "collection_id": "pesticide-risk",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-pesticides/tang-2021/collection.json",
+      "assets": [
+        {
+          "id": "tang-2021-risk-score-cog",
+          "display_name": "Pesticide Pollution Risk (Tang 2021)",
+          "group": "Human Pressures",
+          "visible": false
+        }
+      ]
+    },
+    {
       "collection_id": "overture-divisions-countries-2026-02-18",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/countries/stac-collection.json",
       "group": {
@@ -480,6 +1056,11 @@
     {
       "collection_id": "inaturalist-ranges",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-inat/stac-collection.json",
+      "assets": []
+    },
+    {
+      "collection_id": "cpi",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-governance/cpi/collection.json",
       "assets": []
     }
   ],

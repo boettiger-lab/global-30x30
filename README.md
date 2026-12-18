@@ -8,13 +8,21 @@ A second app, the IUCN species explorer, is served at `/iucn/`: pick any species
 
 ## Layers
 
-- **WDPA December 2025** — current global protected areas
-- **LandMark IPLC v202509** — Indigenous and community-mapped lands
-- **WWF Terrestrial Ecoregions (2017)** — biodiversity representation framing
-- **IUCN Species Richness (2025)** — vertebrate richness rasters
-- **NCP — Biodiversity & Natural Habitat** (Chaplin-Kramer 2019) and **Irrecoverable / Vulnerable Carbon** (Noon 2022)
-- **GHS-POP 2020** — gridded global population
-- **Overture countries / regions** — admin context
+The layer menu groups the datasets as follows:
+
+- **Protected & Conserved Areas**: WDPA, WD-OECM, EBSAs (2023) and high seas MPA candidates
+- **Indigenous & Community Lands**: LandMark community and indicative lands, ICCA Registry
+- **Biodiversity Context**: IUCN species richness (2025), IUCN habitat classes (Lumbierres 2021), terrestrial (WWF) and marine (MEOW) ecoregions, Longhurst provinces
+- **Nature's Contributions to People**: NCP biodiversity and natural habitat, irrecoverable and vulnerable carbon
+- **Biodiversity Intactness (GLOBIO MSA)**: 2015 baseline and three 2050 scenarios
+- **Population**: GHS-POP 2020
+- **Ecosystems & Freshwater**: land cover (CGLS 2019), tree cover and its loss (Hansen), lakes and wetlands (GLWD v2), Ramsar sites, HydroBASINS
+- **Marine Boundaries**: EEZs and the high seas, extended continental shelves, regional fisheries bodies and VME closures
+- **Coastal & Marine Ecosystems**: mangroves (1985–2025), coral reefs, seagrass, tidal marshes and tidal wetland change
+- **Human Pressures**: human modification (gHM), fishing effort (2012–2024), shipping density, pesticide pollution risk
+- **Administrative Boundaries**: Overture countries and regions
+
+The agent can also query IUCN ranges and taxonomy, GBIF, iNaturalist and the Corruption Perceptions Index, which have no map layer.
 
 ## Repository structure
 
