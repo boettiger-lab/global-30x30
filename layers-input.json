@@ -1277,7 +1277,8 @@
     "PROVINCES": "s3://public-overturemaps/2026-02-18.0/regions.parquet",
     "PROVINCES_HEX": "s3://public-overturemaps/2026-02-18.0/regions/hex/h0=*/data_0.parquet",
     "WDPA": "s3://public-wdpa/wdpa.parquet",
-    "WDPA_COUNTED": "STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'"
+    "WDPA_COUNTED": "STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'",
+    "POPULATION_HEX": "s3://public-population/ghs-pop-2020/hex/h0=*/data_0.parquet"
   },
   "subject": {
     "label": "Subject",
@@ -1925,6 +1926,109 @@
         }
       ],
       "method": "Species are those the IUCN Red List (2025) assesses as critically endangered, endangered or vulnerable, with a range map. Their ranges count where the species is extant, probably extant or possibly extant (as the Range control sets) and native or reintroduced. Each range is matched at its own H3 resolution (8, 6 or 5) to the area's land cells, so a coarse range counts only the land of the area inside its cells. The share of range divides that area by the area of the species' whole range at the same resolution. Choose a species to see its own sections. This section is not computed for the World."
+    },
+    {
+      "id": "area_people",
+      "label": "People",
+      "color": "#8e6bb8",
+      "when": {
+        "kind": [
+          "region",
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "How many people live in the area, and how many of them live inside its protected areas and OECMs. The chart sets the people's shares beside the land's.",
+      "queries": {
+        "people": {
+          "file": "explore/region/people.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "people",
+          "field": "people",
+          "label": "Population",
+          "format": "compact",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "density",
+          "label": "People per km²",
+          "format": "num1",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "protected_people",
+          "label": "People in protected areas",
+          "format": "compact",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "protected_share",
+          "label": "Share in protected areas",
+          "format": "pct",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "strict_share",
+          "label": "Share in strict protected areas",
+          "format": "pct",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "bar",
+          "query": "people",
+          "title": "People and land by protection",
+          "category": "label",
+          "format": "pct",
+          "stacked": true,
+          "series": [
+            {
+              "field": "strict",
+              "label": "Strict",
+              "color": "#e8a33d"
+            },
+            {
+              "field": "other",
+              "label": "Other protected areas",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "oecm",
+              "label": "OECMs",
+              "color": "#4db6ac"
+            },
+            {
+              "field": "outside",
+              "label": "Outside",
+              "color": "#e6e6e0"
+            }
+          ]
+        }
+      ],
+      "method": "Population is GHS-POP 2020 from the Global Human Settlement Layer (JRC, release R2023A), apportioned by area to H3 resolution 9 cells of about 0.1 km². A cell's people count inside protected areas in proportion to the share of the cell that sites cover, so people are taken to be spread evenly within each cell. Protected areas and OECMs follow the rules of the Protection section. Density divides the population by the area's land."
     }
   ]
 }

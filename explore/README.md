@@ -14,6 +14,8 @@ the reverse.
   Framework. Threatened species lists the critically endangered, endangered and
   vulnerable species whose ranges reach into the area, with the share of each
   species' whole range that lies there; a species' name opens it as the subject.
+  People gives the population and the share of it living in protected areas and
+  OECMs, beside the share of the land.
   A protected area shows its WDPA record.
 
 A link keeps the choice: `?subject=species:12520`, `?subject=country:BR`,
@@ -46,7 +48,8 @@ dataset to the area with `SEMI JOIN cells ON h3_cell_to_parent(x.h8, {{RES}}) = 
 
 Measured live on the duckdb-geo MCP server, the Protection section takes about 30 s
 for the World, 7–9 s for Brazil and a few seconds for a province or protected area.
-Threatened species takes 50–60 s for Brazil, California and the Serengeti alike. The
+People takes about 22 s for the World and 6–18 s for a country, province or
+protected area. Threatened species takes 50–60 s for Brazil, California and the Serengeti alike. The
 IUCN range hex is partitioned by `h0` but not sorted by place within a partition, so
 any area reads whole partitions: about 33 s to find the ranges in the area and 20 s
 for those species' whole ranges. A summary of the ranges by coarse cell, sorted by
@@ -76,6 +79,14 @@ counts only the land of the area inside its cells. The share of range divides th
 area by the area of the species' whole range at the same resolution; a species with
 a share of at least 99.5% is counted as found nowhere else. Because the area is land
 only, a marine species' share counts only its coastal cells.
+
+Population is GHS-POP 2020 (JRC Global Human Settlement Layer, release R2023A),
+apportioned by area to H3 resolution 9 cells. A cell's people count inside protected
+areas in proportion to the share of the cell that sites cover, so people are taken
+to be spread evenly within a cell. With OECMs counted, the live query gives 221
+million people in protected areas and OECMs worldwide, against 236 million in
+`s3://public-wdpa/wdpa/people-in-protected-areas-by-country.parquet`, which keeps
+UNESCO-MAB biosphere reserves.
 
 A species' protected share counts resolution 8 cells that any protected area touches,
 which the region sections, weighting by cover, do not; for small protected areas the
