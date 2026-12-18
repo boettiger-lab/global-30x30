@@ -1080,6 +1080,123 @@
         ]
       }
     },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/controls.js",
+      "options": {
+        "controls": [
+          {
+            "id": "range",
+            "label": "Range",
+            "token": "RANGE",
+            "control": "segmented",
+            "options": [
+              {
+                "value": "likely",
+                "label": "Extant and possibly extant",
+                "tokens": {
+                  "PRESENCE": "1, 2, 3"
+                }
+              },
+              {
+                "value": "extant",
+                "label": "Extant only",
+                "tokens": {
+                  "PRESENCE": "1"
+                }
+              }
+            ]
+          },
+          {
+            "id": "counted",
+            "label": "Protection counted",
+            "token": "COUNTED",
+            "control": "segmented",
+            "options": [
+              {
+                "value": "pa",
+                "label": "Protected areas",
+                "tokens": {
+                  "OECM": "0"
+                }
+              },
+              {
+                "value": "pa_oecm",
+                "label": "Protected areas and OECMs",
+                "tokens": {
+                  "OECM": "1"
+                }
+              }
+            ]
+          },
+          {
+            "id": "scenario",
+            "label": "Climate scenario",
+            "token": "SSP",
+            "control": "segmented",
+            "value": "ssp370",
+            "options": [
+              {
+                "value": "ssp126",
+                "label": "SSP1-2.6"
+              },
+              {
+                "value": "ssp370",
+                "label": "SSP3-7.0"
+              },
+              {
+                "value": "ssp585",
+                "label": "SSP5-8.5"
+              }
+            ]
+          },
+          {
+            "id": "since",
+            "label": "Occurrence records",
+            "token": "SINCE",
+            "control": "segmented",
+            "options": [
+              {
+                "value": "0",
+                "label": "All years"
+              },
+              {
+                "value": "1970",
+                "label": "Since 1970"
+              },
+              {
+                "value": "2000",
+                "label": "Since 2000"
+              },
+              {
+                "value": "2015",
+                "label": "Since 2015"
+              }
+            ]
+          },
+          {
+            "id": "exposure_period",
+            "label": "Climate exposure on the map",
+            "token": "EXPOSURE_PERIOD",
+            "control": "segmented",
+            "value": "2041-2070",
+            "options": [
+              {
+                "value": "2011-2040",
+                "label": "2011–2040"
+              },
+              {
+                "value": "2041-2070",
+                "label": "2041–2070"
+              },
+              {
+                "value": "2071-2100",
+                "label": "2071–2100"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/hex.js",
     "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
     {
@@ -1115,7 +1232,975 @@
         ],
         "protected_label": "In protected areas or OECMs"
       }
+    },
+    {
+      "url": "explore/explore.js",
+      "options": {
+        "paths": {
+          "iucn_hex": "s3://public-iucn/iucn-ranges-2025/hex/h0=*/data_0.parquet",
+          "iucn_index": "s3://public-iucn/iucn-ranges-2025/species-h0-index.parquet",
+          "gbif_hex": "s3://public-gbif/2026-09/hex/h0=*/data_0.parquet",
+          "gbif_index": "s3://public-gbif/2026-09/species-h0-index.parquet",
+          "wdpa_hex": "s3://public-wdpa/wdpa/hex/h0=*/data_0.parquet",
+          "oecm_hex": "s3://public-wdpa/wdoecm-may-2026/hex/h0=*/data_0.parquet",
+          "taxonomy": "s3://public-iucn/taxonomy/iucn-taxonomy.parquet",
+          "crosswalk": "s3://public-iucn/lumbierres-habitat-2021/crosswalk.parquet",
+          "habitat_map": "s3://public-iucn/lumbierres-habitat-2021/fractions/hex/h0=*/data_0.parquet",
+          "dem": "s3://public-dem/copernicus-glo90/hex/h0=*/data_0.parquet",
+          "climate": "s3://public-bioclimate/chelsa-2-1"
+        }
+      }
     }
   ],
-  "export": true
+  "export": true,
+  "tokens": {
+    "IUCN_INDEX": "s3://public-iucn/iucn-ranges-2025/species-h0-index.parquet",
+    "IUCN_HEX": "s3://public-iucn/iucn-ranges-2025/hex/h0=*/data_0.parquet",
+    "TAXONOMY": "s3://public-iucn/taxonomy/iucn-taxonomy.parquet",
+    "GBIF_HEX": "s3://public-gbif/2026-09/hex/h0=*/data_0.parquet",
+    "GBIF_INDEX": "s3://public-gbif/2026-09/species-h0-index.parquet",
+    "WDPA_HEX": "s3://public-wdpa/wdpa/hex/h0=*/data_0.parquet",
+    "OECM_HEX": "s3://public-wdpa/wdoecm-may-2026/hex/h0=*/data_0.parquet",
+    "TREE_COVER": "s3://public-forest-change/tree-cover-loss/tree-cover-2000/hex/h0=*/data_0.parquet",
+    "TREE_LOSS": "s3://public-forest-change/tree-cover-loss/loss-year/hex/h0=*/data_0.parquet",
+    "HABITAT_MAP": "s3://public-iucn/lumbierres-habitat-2021/fractions/hex/h0=*/data_0.parquet",
+    "CROSSWALK": "s3://public-iucn/lumbierres-habitat-2021/crosswalk.parquet",
+    "DEM": "s3://public-dem/copernicus-glo90/hex/h0=*/data_0.parquet",
+    "CLIMATE": "s3://public-bioclimate/chelsa-2-1",
+    "RANGE_CELLS": "h0s AS (SELECT DISTINCT h0 FROM read_parquet('{{IUCN_INDEX}}') WHERE id_no = {{ID}}),\nsrc AS (SELECT native_res, h8, h7, h6, h5, h4 FROM read_parquet('{{IUCN_HEX}}', hive_partitioning = true)\n        WHERE h0 IN (SELECT h0 FROM h0s) AND id_no = {{ID}} AND presence IN ({{PRESENCE}}) AND origin IN (1, 2)),\nnr AS (SELECT CASE WHEN min(native_res) >= 8 THEN 8 WHEN min(native_res) >= 6 THEN 6 ELSE 5 END AS r FROM src),\nrng AS (SELECT DISTINCT CASE (SELECT r FROM nr) WHEN 8 THEN h8 WHEN 6 THEN h6 ELSE h5 END AS cell FROM src),\ntot AS (SELECT sum(h3_cell_area(cell, 'km^2')) AS km2, count(*) * pow(7, 8 - (SELECT r FROM nr)) AS cells FROM rng)",
+    "IN_RANGE": "h0 IN (SELECT h0 FROM h0s) AND h3_cell_to_parent(h8, (SELECT r FROM nr)) IN (SELECT cell FROM rng)",
+    "PROTECTED": "pa AS (SELECT h8, max(CASE WHEN IUCN_CAT IN ('Ia', 'Ib', 'II') THEN 2 ELSE 1 END) AS lvl\n       FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve' GROUP BY h8),\noe AS (SELECT DISTINCT h8 FROM read_parquet('{{OECM_HEX}}', hive_partitioning = true)\n       WHERE {{OECM}} = 1 AND {{IN_RANGE}} AND h8 NOT IN (SELECT h8 FROM pa))",
+    "TARGET": "CASE WHEN {{AREA}} <= 1e4 THEN 1 WHEN {{AREA}} >= 2.5e6 THEN 0.15 ELSE 1 - (log10({{AREA}}) - 4) / (log10(2.5e6) - 4) * 0.85 END",
+    "GBIF_RECORDS": "SELECT * FROM read_parquet('{{GBIF_HEX}}', hive_partitioning = true)\nWHERE h0 IN (SELECT h0 FROM read_parquet('{{GBIF_INDEX}}') WHERE species = '{{NAME}}') AND species = '{{NAME}}'\n  AND NOT list_has_any(issue, ['ZERO_COORDINATE', 'COORDINATE_INVALID', 'COORDINATE_OUT_OF_RANGE', 'COUNTRY_COORDINATE_MISMATCH'])\n  AND coalesce(occurrencestatus, 'PRESENT') <> 'ABSENT' AND basisofrecord NOT IN ('FOSSIL_SPECIMEN', 'LIVING_SPECIMEN')\n  AND \"year\" IS NOT NULL AND \"year\" >= {{SINCE}}",
+    "COUNTRIES": "s3://public-overturemaps/2026-02-18.0/countries.parquet",
+    "COUNTRIES_HEX": "s3://public-overturemaps/2026-02-18.0/countries/hex/h0=*/data_0.parquet",
+    "PROVINCES": "s3://public-overturemaps/2026-02-18.0/regions.parquet",
+    "PROVINCES_HEX": "s3://public-overturemaps/2026-02-18.0/regions/hex/h0=*/data_0.parquet",
+    "WDPA": "s3://public-wdpa/wdpa.parquet",
+    "WDPA_COUNTED": "STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'",
+    "POPULATION_HEX": "s3://public-population/ghs-pop-2020/hex/h0=*/data_0.parquet",
+    "ECOREGIONS": "s3://public-ecoregion/ecoregion.parquet",
+    "ECOREGION_HEX": "s3://public-ecoregion/ecoregion/hex/h0=*/data_0.parquet",
+    "LAND_COVER": "s3://public-land-cover/cgls-lc100-2019/hex-fractions/h0=*/data_0.parquet",
+    "CARBON": "s3://public-carbon/rollup-h8/h0=*/data_0.parquet",
+    "GHM": "s3://public-human-modification/ghm-v3/change/aa/hex/year=*/h0=*/data_0.parquet"
+  },
+  "subject": {
+    "label": "Subject",
+    "plural": "Subjects",
+    "region": {
+      "id": "world",
+      "label": "World",
+      "kind_label": "Global",
+      "cells": "SELECT DISTINCT h0, h3_cell_to_parent(h8, 6) AS c FROM read_parquet('{{COUNTRIES_HEX}}', hive_partitioning = true)"
+    },
+    "kinds": [
+      {
+        "id": "species",
+        "label": "Species",
+        "singular": "Species",
+        "plural": "Species",
+        "search": "SELECT t.sis_taxon_id AS id, t.scientific_name AS name,\n  concat_ws(' · ', t.common_name_en, coalesce(t.latest_category_code, 'NE')) AS label,\n  coalesce(t.common_name_en, '') AS common, coalesce(t.latest_category_code, 'NE') AS cat\nFROM read_parquet('{{TAXONOMY}}') t\nWHERE (t.scientific_name ILIKE '%{{QUERY}}%' OR array_to_string(t.common_names_en, '|') ILIKE '%{{QUERY}}%')\n  AND t.sis_taxon_id IN (SELECT id_no FROM read_parquet('{{IUCN_INDEX}}'))\nORDER BY (lower(t.common_name_en) = lower('{{QUERY}}') OR lower(t.scientific_name) = lower('{{QUERY}}')) DESC,\n         (t.common_name_en ILIKE '{{QUERY}}%' OR t.scientific_name ILIKE '{{QUERY}}%') DESC, length(t.scientific_name)\nLIMIT 12",
+        "lookup": "SELECT t.sis_taxon_id AS id, t.scientific_name AS name,\n  concat_ws(' · ', t.common_name_en, coalesce(t.latest_category_code, 'NE')) AS label,\n  coalesce(t.common_name_en, '') AS common, coalesce(t.latest_category_code, 'NE') AS cat\nFROM read_parquet('{{TAXONOMY}}') t\nWHERE t.sis_taxon_id = TRY_CAST('{{ID}}' AS INTEGER) AND t.sis_taxon_id IN (SELECT id_no FROM read_parquet('{{IUCN_INDEX}}'))",
+        "hint": "Search by scientific or common name: any of the 98,000 species with an IUCN range map."
+      },
+      {
+        "id": "country",
+        "label": "Countries",
+        "singular": "Country",
+        "plural": "Countries",
+        "pick": [
+          "list",
+          "map"
+        ],
+        "list": "SELECT country AS id, name_en AS name, bbox.xmin AS xmin, bbox.ymin AS ymin, bbox.xmax AS xmax, bbox.ymax AS ymax\nFROM read_parquet('{{COUNTRIES}}') WHERE is_land ORDER BY name_en",
+        "cells": "SELECT DISTINCT h0, h8 AS c FROM read_parquet('{{COUNTRIES_HEX}}', hive_partitioning = true) WHERE country = '{{ID}}'",
+        "boundary": {
+          "url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/countries.pmtiles",
+          "source_layer": "countries",
+          "id_prop": "country",
+          "name_prop": "name_en",
+          "filter": [
+            "==",
+            [
+              "get",
+              "is_land"
+            ],
+            true
+          ]
+        },
+        "hint": "The land of 219 countries and territories, from Overture Maps divisions (February 2026)."
+      },
+      {
+        "id": "province",
+        "label": "Provinces",
+        "singular": "Province or state",
+        "plural": "Provinces and states",
+        "pick": [
+          "search",
+          "map"
+        ],
+        "search": "SELECT r.region AS id, any_value(r.name_en) AS name, concat_ws(' · ', any_value(r.name_en), any_value(c.name_en)) AS label,\n  min(r.bbox.xmin) AS xmin, min(r.bbox.ymin) AS ymin, max(r.bbox.xmax) AS xmax, max(r.bbox.ymax) AS ymax\nFROM read_parquet('{{PROVINCES}}') r LEFT JOIN (SELECT country, name_en FROM read_parquet('{{COUNTRIES}}') WHERE is_land) c USING (country)\nWHERE r.is_land AND (r.name_en ILIKE '%{{QUERY}}%' OR c.name_en ILIKE '%{{QUERY}}%' OR r.region = upper('{{QUERY}}'))\nGROUP BY r.region\nORDER BY (lower(any_value(r.name_en)) = lower('{{QUERY}}')) DESC, (any_value(r.name_en) ILIKE '{{QUERY}}%') DESC, any_value(r.name_en)\nLIMIT 12",
+        "lookup": "SELECT r.region AS id, any_value(r.name_en) AS name, concat_ws(' · ', any_value(r.name_en), any_value(c.name_en)) AS label,\n  min(r.bbox.xmin) AS xmin, min(r.bbox.ymin) AS ymin, max(r.bbox.xmax) AS xmax, max(r.bbox.ymax) AS ymax\nFROM read_parquet('{{PROVINCES}}') r LEFT JOIN (SELECT country, name_en FROM read_parquet('{{COUNTRIES}}') WHERE is_land) c USING (country)\nWHERE r.is_land AND r.region = '{{ID}}' GROUP BY r.region",
+        "cells": "SELECT DISTINCT h0, h8 AS c FROM read_parquet('{{PROVINCES_HEX}}', hive_partitioning = true) WHERE region = '{{ID}}'",
+        "boundary": {
+          "url": "https://s3-west.nrp-nautilus.io/public-overturemaps/2026-02-18.0/regions.pmtiles",
+          "source_layer": "regions",
+          "id_prop": "region",
+          "name_prop": "name_en",
+          "filter": [
+            "==",
+            [
+              "get",
+              "is_land"
+            ],
+            true
+          ]
+        },
+        "hint": "Search by the name of a province or state, or of its country. First-level divisions from Overture Maps (February 2026)."
+      },
+      {
+        "id": "pa",
+        "label": "Protected areas",
+        "singular": "Protected area",
+        "plural": "Protected areas",
+        "pick": [
+          "search",
+          "map"
+        ],
+        "search": "SELECT SITE_ID AS id, any_value(NAME_ENG) AS name, concat_ws(' · ', any_value(NAME_ENG), any_value(DESIG_ENG), any_value(ISO3)) AS label,\n  min(bbox.xmin) AS xmin, min(bbox.ymin) AS ymin, max(bbox.xmax) AS xmax, max(bbox.ymax) AS ymax\nFROM read_parquet('{{WDPA}}')\nWHERE {{WDPA_COUNTED}} AND (NAME_ENG ILIKE '%{{QUERY}}%' OR NAME ILIKE '%{{QUERY}}%')\nGROUP BY SITE_ID\nORDER BY (lower(any_value(NAME_ENG)) = lower('{{QUERY}}')) DESC, (any_value(NAME_ENG) ILIKE '{{QUERY}}%') DESC, max(GIS_AREA) DESC\nLIMIT 12",
+        "lookup": "SELECT SITE_ID AS id, any_value(NAME_ENG) AS name, concat_ws(' · ', any_value(NAME_ENG), any_value(DESIG_ENG), any_value(ISO3)) AS label,\n  min(bbox.xmin) AS xmin, min(bbox.ymin) AS ymin, max(bbox.xmax) AS xmax, max(bbox.ymax) AS ymax\nFROM read_parquet('{{WDPA}}') WHERE SITE_ID = TRY_CAST('{{ID}}' AS INTEGER) GROUP BY SITE_ID",
+        "cells": "SELECT DISTINCT h0, h8 AS c FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true) WHERE SITE_ID = TRY_CAST('{{ID}}' AS INTEGER)",
+        "boundary": {
+          "url": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa-june-2026.pmtiles",
+          "source_layer": "wdpa-june-2026",
+          "id_prop": "SITE_ID",
+          "name_prop": "NAME_ENG"
+        },
+        "hint": "Search any of the 300,000 sites in the World Database on Protected Areas (June 2026) by name."
+      },
+      {
+        "id": "area",
+        "label": "Your area",
+        "singular": "Area",
+        "plural": "Areas",
+        "pick": [
+          "draw",
+          "upload"
+        ],
+        "cells": "SELECT DISTINCT h0, h8 AS c FROM ({{SHAPE}})"
+      }
+    ]
+  },
+  "report": {
+    "section_menu": true,
+    "lazy": true,
+    "title": "{subject}"
+  },
+  "sections": [
+    {
+      "id": "species",
+      "label": "Species",
+      "color": "#33691e",
+      "in_menu": false,
+      "queries": {
+        "assessment": "WITH t AS (SELECT * FROM read_parquet('{{TAXONOMY}}') WHERE sis_taxon_id = {{ID}})\nSELECT * FROM (\n  SELECT 1 AS o, 'Red List category' AS item, coalesce(latest_category_code, 'Not evaluated') AS value FROM t UNION ALL\n  SELECT 2, 'Criteria', redlist_criteria FROM t UNION ALL\n  SELECT 3, 'Assessed', left(CAST(assessment_date AS VARCHAR), 4) FROM t UNION ALL\n  SELECT 4, 'Population trend', population_trend FROM t UNION ALL\n  SELECT 5, 'Extent of occurrence', CASE WHEN try_cast(eoo_km2 AS DOUBLE) > 0 THEN format('{:,} km²', round(try_cast(eoo_km2 AS DOUBLE))::BIGINT) END FROM t UNION ALL\n  SELECT 6, 'Systems', replace(systems, '|', ', ') FROM t UNION ALL\n  SELECT 7, 'Realm', replace(realm, '|', ', ') FROM t UNION ALL\n  SELECT 8, 'Countries', array_to_string(country_codes, ', ') FROM t UNION ALL\n  SELECT 9, 'Class and family', concat_ws(' · ', \"class\", family) FROM t)\nWHERE value IS NOT NULL AND value <> '' AND value <> 'nan' ORDER BY o"
+      },
+      "cards": [
+        {
+          "type": "species-card"
+        },
+        {
+          "type": "table",
+          "query": "assessment",
+          "title": "Red List assessment",
+          "columns": [
+            {
+              "field": "item",
+              "label": "Item"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            }
+          ]
+        }
+      ],
+      "method": "From the IUCN Red List taxonomy and assessment table, 2025. The photo and description come from Wikipedia, or the photo from iNaturalist.",
+      "when": {
+        "kind": "species"
+      }
+    },
+    {
+      "id": "protection",
+      "label": "Protection",
+      "color": "#5b8cc0",
+      "blurb": "How much of the species' range lies in protected areas, and how that compares with the share its range size calls for.",
+      "queries": {
+        "protection": "WITH {{RANGE_CELLS}}, {{PROTECTED}},\nc AS (SELECT (SELECT km2 FROM tot) AS range_km2,\n             (SELECT count(*) FILTER (lvl = 2) FROM pa) / (SELECT cells FROM tot) AS strict,\n             (SELECT count(*) FILTER (lvl = 1) FROM pa) / (SELECT cells FROM tot) AS other,\n             (SELECT count(*) FROM oe) / (SELECT cells FROM tot) AS oecm),\np AS (SELECT *, strict + other + oecm AS protected, CASE WHEN range_km2 <= 1e4 THEN 1 WHEN range_km2 >= 2.5e6 THEN 0.15 ELSE 1 - (log10(range_km2) - 4) / (log10(2.5e6) - 4) * 0.85 END AS target FROM c)\nSELECT 'Range' AS label, *, 1 - protected AS unprotected, round(100 * least(1, protected / target)) AS score FROM p",
+        "by_category": "WITH {{RANGE_CELLS}},\npa AS (SELECT h8, min(CASE IUCN_CAT WHEN 'Ia' THEN 1 WHEN 'Ib' THEN 2 WHEN 'II' THEN 3 WHEN 'III' THEN 4 WHEN 'IV' THEN 5 WHEN 'V' THEN 6 WHEN 'VI' THEN 7 ELSE 8 END) AS k\n       FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve' GROUP BY h8),\noe AS (SELECT DISTINCT h8, 9 AS k FROM read_parquet('{{OECM_HEX}}', hive_partitioning = true)\n       WHERE {{OECM}} = 1 AND {{IN_RANGE}} AND h8 NOT IN (SELECT h8 FROM pa)),\ncls AS (SELECT k FROM pa UNION ALL SELECT k FROM oe)\nSELECT CASE k WHEN 1 THEN 'Ia strict nature reserve' WHEN 2 THEN 'Ib wilderness area' WHEN 3 THEN 'II national park' WHEN 4 THEN 'III natural monument'\n              WHEN 5 THEN 'IV habitat or species management area' WHEN 6 THEN 'V protected landscape or seascape' WHEN 7 THEN 'VI sustainable use area'\n              WHEN 8 THEN 'No IUCN category' ELSE 'OECM' END AS category,\n       count(*) / (SELECT cells FROM tot) AS share\nFROM cls GROUP BY k ORDER BY k"
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "range_km2",
+          "label": "Range area",
+          "format": "km2"
+        },
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "protected",
+          "label": "Protected",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "strict",
+          "label": "Strictly protected",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "score",
+          "label": "Protection score",
+          "format": "int",
+          "detail_field": "target",
+          "detail_format": "pct",
+          "detail_template": "out of 100; target {} of the range"
+        },
+        {
+          "type": "bar",
+          "query": "protection",
+          "title": "The range by protection",
+          "category": "label",
+          "format": "pct",
+          "stacked": true,
+          "series": [
+            {
+              "field": "strict",
+              "label": "Strict (Ia, Ib, II)",
+              "color": "#e8a33d"
+            },
+            {
+              "field": "other",
+              "label": "Other protected areas",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "oecm",
+              "label": "OECMs",
+              "color": "#4db6ac"
+            },
+            {
+              "field": "unprotected",
+              "label": "Unprotected",
+              "color": "#e6e6e0"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "query": "by_category",
+          "title": "Range in protected areas by IUCN management category",
+          "category": "category",
+          "format": "pct",
+          "series": [
+            {
+              "field": "share",
+              "label": "Share of the range",
+              "color": "#5b8cc0"
+            }
+          ]
+        }
+      ],
+      "method": "Shares are of the species' native IUCN range (extant, or extant and possibly extant, as set), counted on H3 resolution 8 cells of about 0.7 km². Protected areas are WDPA sites that are not proposed and not UNESCO-MAB biosphere reserves; strict protection is IUCN categories Ia, Ib and II. OECMs count only with \"Protected areas and OECMs\" chosen, and only where no protected area is. The protection score compares the protected share with a target that falls log-linearly from 100% of ranges under 10,000 km² to 15% of ranges over 2.5 million km², the Species Protection Score rule of Jetz et al. (2022). Map of Life applies that rule to habitat-refined ranges, so its scores differ from these.",
+      "when": {
+        "kind": "species"
+      }
+    },
+    {
+      "id": "habitat",
+      "label": "Habitat",
+      "color": "#1b5e20",
+      "blurb": "The area of habitat within the range, its protection, the STAR threat abatement score, and tree cover loss since 2000.",
+      "queries": {
+        "aoh": "WITH {{RANGE_CELLS}}, {{PROTECTED}},\ntx AS (SELECT habitat_codes,\n              CASE WHEN isnan(try_cast(elevation_lower_m AS DOUBLE)) THEN NULL ELSE try_cast(elevation_lower_m AS DOUBLE) END AS lo,\n              CASE WHEN isnan(try_cast(elevation_upper_m AS DOUBLE)) THEN NULL ELSE try_cast(elevation_upper_m AS DOUBLE) END AS hi,\n              threat_codes\n       FROM read_parquet('{{TAXONOMY}}') WHERE sis_taxon_id = {{ID}}),\ncodes AS (SELECT DISTINCT unnest(habitat_codes) AS code FROM tx),\nxw AS (SELECT * FROM read_parquet('{{CROSSWALK}}') WHERE iucn_habitat_code IN (SELECT code FROM codes)),\ncls AS (SELECT DISTINCT habitat_class FROM xw),\nhab AS (SELECT h9, any_value(h8) AS h8,\n               coalesce(sum(frac) FILTER (habitat_class IN (SELECT habitat_class FROM cls)), 0) AS s\n        FROM read_parquet('{{HABITAT_MAP}}', hive_partitioning = true) WHERE {{IN_RANGE}} GROUP BY h9),\ndem AS (SELECT h9, elevation FROM read_parquet('{{DEM}}', hive_partitioning = true) WHERE {{IN_RANGE}}),\nj AS (SELECT hab.s * h3_cell_area(hab.h9, 'km^2') AS hk,\n             (d.elevation IS NULL OR (((SELECT lo FROM tx) IS NULL OR d.elevation >= (SELECT lo FROM tx))\n                                      AND ((SELECT hi FROM tx) IS NULL OR d.elevation <= (SELECT hi FROM tx)))) AS inband,\n             pa.lvl, oe.h8 IS NOT NULL AS in_oecm\n      FROM hab LEFT JOIN dem d USING (h9) LEFT JOIN pa ON pa.h8 = hab.h8 LEFT JOIN oe ON oe.h8 = hab.h8),\na AS (SELECT coalesce(sum(hk) FILTER (inband), 0) AS aoh_km2,\n             coalesce(sum(hk) FILTER (inband AND lvl = 2), 0) AS strict_km2,\n             coalesce(sum(hk) FILTER (inband AND lvl = 1), 0) AS other_km2,\n             coalesce(sum(hk) FILTER (inband AND lvl IS NULL AND in_oecm), 0) AS oecm_km2 FROM j),\nb AS (SELECT *, aoh_km2 / nullif((SELECT km2 FROM tot), 0) AS of_range,\n             (strict_km2 + other_km2 + oecm_km2) / nullif(aoh_km2, 0) AS protected,\n             strict_km2 / nullif(aoh_km2, 0) AS strict,\n             CASE WHEN aoh_km2 <= 1e4 THEN 1 WHEN aoh_km2 >= 2.5e6 THEN 0.15 ELSE 1 - (log10(aoh_km2) - 4) / (log10(2.5e6) - 4) * 0.85 END AS target,\n             CASE '{{CAT}}' WHEN 'LC' THEN 0 WHEN 'NT' THEN 1 WHEN 'VU' THEN 2 WHEN 'EN' THEN 3 WHEN 'CR' THEN 4 END AS star_weight\n      FROM a)\nSELECT *, round(100 * least(1, protected / target)) AS score,\n       100 * star_weight AS star, 100 * star_weight * protected AS star_protected, 100 * star_weight * (1 - protected) AS star_outside,\n       (SELECT len(threat_codes) FROM tx) AS threats,\n       (SELECT string_agg(DISTINCT iucn_habitat_name, '; ') FROM xw) AS habitats,\n       coalesce(CASE WHEN (SELECT lo FROM tx) IS NULL AND (SELECT hi FROM tx) IS NULL THEN 'none recorded'\n            ELSE coalesce((SELECT lo FROM tx)::INT::VARCHAR, 'any') || ' to ' || coalesce((SELECT hi FROM tx)::INT::VARCHAR, 'any') || ' m' END, '') AS elevation\nFROM b",
+        "trees": "WITH {{RANGE_CELLS}},\npa AS (SELECT DISTINCT h8 FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'),\ntc AS (SELECT h8, tree_cover_2000 / 100 * h3_cell_area(h8, 'km^2') AS t, h3_cell_area(h8, 'km^2') AS a\n       FROM read_parquet('{{TREE_COVER}}', hive_partitioning = true) WHERE {{IN_RANGE}}),\nls AS (SELECT h8, frac * h3_cell_area(h8, 'km^2') AS km2 FROM read_parquet('{{TREE_LOSS}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND loss_year BETWEEN 1 AND 25),\ns AS (SELECT (SELECT sum(a) FROM tc) AS land, (SELECT sum(t) FROM tc) AS tree,\n             (SELECT sum(a) FROM tc WHERE h8 IN (SELECT h8 FROM pa)) AS land_pa,\n             (SELECT sum(km2) FROM ls WHERE h8 IN (SELECT h8 FROM pa)) AS loss_pa,\n             (SELECT sum(km2) FROM ls WHERE h8 NOT IN (SELECT h8 FROM pa)) AS loss_out)\nSELECT tree / nullif(land, 0) AS tree_share, tree AS tree_km2,\n       (coalesce(loss_pa, 0) + coalesce(loss_out, 0)) / nullif(land, 0) AS loss_share,\n       coalesce(loss_pa, 0) / nullif(land_pa, 0) AS loss_in, coalesce(loss_out, 0) / nullif(land - land_pa, 0) AS loss_outside\nFROM s",
+        "loss_years": "WITH {{RANGE_CELLS}},\npa AS (SELECT DISTINCT h8 FROM read_parquet('{{WDPA_HEX}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND STATUS <> 'Proposed' AND DESIG_ENG <> 'UNESCO-MAB Biosphere Reserve'),\nls AS (SELECT h8, loss_year AS y, frac * h3_cell_area(h8, 'km^2') AS km2 FROM read_parquet('{{TREE_LOSS}}', hive_partitioning = true)\n       WHERE {{IN_RANGE}} AND loss_year BETWEEN 1 AND 25)\nSELECT (2000 + y)::VARCHAR AS year, coalesce(sum(km2) FILTER (h8 IN (SELECT h8 FROM pa)), 0) AS inside,\n       coalesce(sum(km2) FILTER (h8 NOT IN (SELECT h8 FROM pa)), 0) AS outside\nFROM ls GROUP BY y ORDER BY y"
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "aoh",
+          "field": "aoh_km2",
+          "label": "Area of habitat",
+          "format": "km2"
+        },
+        {
+          "type": "number",
+          "query": "aoh",
+          "field": "of_range",
+          "label": "Share of the range",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "aoh",
+          "field": "protected",
+          "label": "Habitat protected",
+          "format": "pct",
+          "detail_field": "strict",
+          "detail_format": "pct",
+          "detail_template": "{} strictly"
+        },
+        {
+          "type": "number",
+          "query": "aoh",
+          "field": "score",
+          "label": "Habitat protection score",
+          "format": "int",
+          "detail_field": "target",
+          "detail_format": "pct",
+          "detail_template": "out of 100; target {}"
+        },
+        {
+          "type": "text",
+          "query": "aoh",
+          "html": "<p><b>IUCN habitats on the map:</b> {habitats}.<br><b>Elevation limits:</b> {elevation}.</p>"
+        },
+        {
+          "type": "number",
+          "query": "aoh",
+          "field": "star",
+          "label": "STAR threat abatement score",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "aoh",
+          "field": "star_protected",
+          "label": "STAR in protected areas",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "aoh",
+          "field": "star_outside",
+          "label": "STAR outside protected areas",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "trees",
+          "field": "tree_share",
+          "label": "Tree cover in 2000",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "trees",
+          "field": "loss_share",
+          "label": "Tree cover lost 2001–2025",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "trees",
+          "field": "loss_in",
+          "label": "Loss inside protected areas",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "trees",
+          "field": "loss_outside",
+          "label": "Loss outside protected areas",
+          "format": "pct"
+        },
+        {
+          "type": "bar",
+          "query": "loss_years",
+          "title": "Tree cover loss by year",
+          "subtitle": "km² lost inside and outside protected areas. The method improved from 2011 on, so compare years on the same side of 2011.",
+          "category": "year",
+          "format": "km2",
+          "stacked": true,
+          "series": [
+            {
+              "field": "inside",
+              "label": "Inside protected areas",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "outside",
+              "label": "Outside",
+              "color": "#a0522d"
+            }
+          ]
+        }
+      ],
+      "method": "The area of habitat (Brooks et al. 2019) is the H3 resolution 9 cells of the range whose class on the Lumbierres et al. (2021) habitat map matches the species' IUCN habitat codes through the Lumbierres crosswalk, and whose mean elevation on the Copernicus GLO-90 surface model lies within the assessment's elevation limits (no limit where none is recorded). Its protection is counted as for the range, and its score applies the same target to the area of habitat, which is closer to Map of Life's method. STAR (Mair et al. 2021) is 100 times the species' Red List weight (NT 1, VU 2, EN 3, CR 4; LC 0), spread over its area of habitat and split between protected areas and the rest; it is calculated from Red List data under its non-commercial terms and is not the official STAR layer distributed through IBAT. Tree cover is Hansen Global Forest Change v1.13 on H3 resolution 8: cover in 2000 is canopy area weighted by cover, and loss is the whole area of 30 m pixels that lost canopy, from any cause, without regrowth, so loss is a share of land area, not of tree cover.",
+      "when": {
+        "kind": "species"
+      }
+    },
+    {
+      "id": "projection",
+      "label": "Climate",
+      "color": "#c62828",
+      "blurb": "How much of the range will be hotter than anywhere the species lives now, under the climate scenario chosen in the settings.",
+      "queries": {
+        "exposure": "WITH {{RANGE_CELLS}},\nb AS (SELECT h8, bio1 AS t0, bio12 AS p0 FROM read_parquet('{{CLIMATE}}/baseline-1981-2010/hex/h0=*/data_0.parquet', hive_partitioning = true) WHERE {{IN_RANGE}}),\nlim AS (SELECT max(t0) AS t FROM b),\nf AS (SELECT '2011-2040' AS period, h8, bio1_median AS m, bio1_gfdl_esm4 AS g0, bio1_ipsl_cm6a_lr AS g1, bio1_mpi_esm1_2_hr AS g2, bio1_mri_esm2_0 AS g3, bio1_ukesm1_0_ll AS g4, bio12_median AS pr\n  FROM read_parquet('{{CLIMATE}}/{{SSP}}-2011-2040/hex/h0=*/data_0.parquet', hive_partitioning = true) WHERE {{IN_RANGE}}\n  UNION ALL SELECT '2041-2070' AS period, h8, bio1_median AS m, bio1_gfdl_esm4 AS g0, bio1_ipsl_cm6a_lr AS g1, bio1_mpi_esm1_2_hr AS g2, bio1_mri_esm2_0 AS g3, bio1_ukesm1_0_ll AS g4, bio12_median AS pr\n  FROM read_parquet('{{CLIMATE}}/{{SSP}}-2041-2070/hex/h0=*/data_0.parquet', hive_partitioning = true) WHERE {{IN_RANGE}}\n  UNION ALL SELECT '2071-2100' AS period, h8, bio1_median AS m, bio1_gfdl_esm4 AS g0, bio1_ipsl_cm6a_lr AS g1, bio1_mpi_esm1_2_hr AS g2, bio1_mri_esm2_0 AS g3, bio1_ukesm1_0_ll AS g4, bio12_median AS pr\n  FROM read_parquet('{{CLIMATE}}/{{SSP}}-2071-2100/hex/h0=*/data_0.parquet', hive_partitioning = true) WHERE {{IN_RANGE}}),\nj AS (SELECT f.*, b.t0, b.p0 FROM f JOIN b USING (h8)),\nper AS (SELECT period, avg(m - t0) AS warming, sum(pr) / nullif(sum(p0), 0) - 1 AS precip, avg((m > (SELECT t FROM lim))::INT) AS exposed,\n               least(avg((g0 > (SELECT t FROM lim))::INT), avg((g1 > (SELECT t FROM lim))::INT), avg((g2 > (SELECT t FROM lim))::INT), avg((g3 > (SELECT t FROM lim))::INT), avg((g4 > (SELECT t FROM lim))::INT)) AS exposed_lo,\n               greatest(avg((g0 > (SELECT t FROM lim))::INT), avg((g1 > (SELECT t FROM lim))::INT), avg((g2 > (SELECT t FROM lim))::INT), avg((g3 > (SELECT t FROM lim))::INT), avg((g4 > (SELECT t FROM lim))::INT)) AS exposed_hi\n        FROM j GROUP BY period)\nSELECT *, (SELECT t FROM lim) AS limit_c FROM per ORDER BY period"
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "exposure",
+          "field": "limit_c",
+          "label": "Realized thermal limit",
+          "format": "tempC"
+        },
+        {
+          "type": "bar",
+          "query": "exposure",
+          "title": "Share of the range exposed",
+          "subtitle": "Median of five CMIP6 models",
+          "category": "period",
+          "format": "pct",
+          "series": [
+            {
+              "field": "exposed",
+              "label": "Exposed",
+              "color": "#c62828"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "query": "exposure",
+          "title": "By period",
+          "columns": [
+            {
+              "field": "period",
+              "label": "Period"
+            },
+            {
+              "field": "exposed",
+              "label": "Exposed (median)",
+              "format": "pct"
+            },
+            {
+              "field": "exposed_lo",
+              "label": "Lowest model",
+              "format": "pct"
+            },
+            {
+              "field": "exposed_hi",
+              "label": "Highest model",
+              "format": "pct"
+            },
+            {
+              "field": "warming",
+              "label": "Warming",
+              "format": "degC"
+            },
+            {
+              "field": "precip",
+              "label": "Precipitation change",
+              "format": "pct"
+            }
+          ]
+        }
+      ],
+      "method": "Climate exposure after Trisos et al. (2020), with CHELSA 2.1 bioclimate on H3 resolution 8. The species' realized thermal limit is the warmest 1981–2010 mean annual temperature in its range; a range cell is exposed in a period when its projected mean annual temperature exceeds that limit. Exposure is heat beyond the conditions the species occupies now, not certain loss: the realized limit understates tolerance for small ranges, and the measure leaves out habitat, land use and dispersal.",
+      "when": {
+        "kind": "species"
+      }
+    },
+    {
+      "id": "records",
+      "label": "Records",
+      "color": "#7b4fc9",
+      "blurb": "GBIF occurrence records of the species, from the 2026-09 snapshot.",
+      "queries": {
+        "records": "SELECT count(*) AS records, min(\"year\") AS first_year, max(\"year\") AS last_year FROM ({{GBIF_RECORDS}})",
+        "by_decade": "SELECT ((\"year\" // 10) * 10)::VARCHAR || 's' AS decade, count(*) AS records FROM ({{GBIF_RECORDS}}) GROUP BY \"year\" // 10 ORDER BY \"year\" // 10",
+        "by_country": "SELECT coalesce(countrycode, 'Unknown') AS country, count(*) AS records FROM ({{GBIF_RECORDS}}) GROUP BY 1 ORDER BY 2 DESC LIMIT 12"
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "records",
+          "field": "records",
+          "label": "GBIF records",
+          "format": "int",
+          "detail_field": "first_year",
+          "detail_format": "text",
+          "detail_template": "from {}"
+        },
+        {
+          "type": "bar",
+          "query": "by_decade",
+          "title": "GBIF records by decade",
+          "category": "decade",
+          "format": "int",
+          "series": [
+            {
+              "field": "records",
+              "label": "Records",
+              "color": "#7b4fc9"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "query": "by_country",
+          "title": "GBIF records by country",
+          "category": "country",
+          "format": "int",
+          "series": [
+            {
+              "field": "records",
+              "label": "Records",
+              "color": "#7b4fc9"
+            }
+          ]
+        }
+      ],
+      "method": "Records with a coordinate issue (zero, invalid, out of range or in the wrong country), absences, fossils and living specimens are left out, as the SDM server does.",
+      "when": {
+        "kind": "species"
+      }
+    },
+    {
+      "id": "site",
+      "label": "Site",
+      "color": "#2e7d32",
+      "in_menu": false,
+      "when": {
+        "kind": "pa"
+      },
+      "queries": {
+        "site": {
+          "file": "explore/region/site.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "table",
+          "query": "site",
+          "title": "WDPA record",
+          "columns": [
+            {
+              "field": "item",
+              "label": "Item"
+            },
+            {
+              "field": "value",
+              "label": "Value"
+            }
+          ]
+        }
+      ],
+      "method": "From the World Database on Protected Areas, June 2026 (UNEP-WCMC and IUCN)."
+    },
+    {
+      "id": "area_protection",
+      "label": "Protection",
+      "color": "#5b8cc0",
+      "when": {
+        "kind": [
+          "region",
+          "country",
+          "province",
+          "area"
+        ]
+      },
+      "blurb": "How much of the area's land lies in protected areas and OECMs, against the 30% that Target 3 of the Global Biodiversity Framework sets for 2030.",
+      "queries": {
+        "protection": {
+          "file": "explore/region/protection.sql"
+        },
+        "by_category": {
+          "file": "explore/region/by_category.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "area_km2",
+          "label": "Land area",
+          "format": "km2"
+        },
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "protected",
+          "label": "Protected",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "strict",
+          "label": "Strictly protected",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "protection",
+          "field": "gap",
+          "label": "Short of 30%",
+          "format": "pct"
+        },
+        {
+          "type": "bar",
+          "query": "protection",
+          "title": "Land by protection",
+          "category": "label",
+          "format": "pct",
+          "stacked": true,
+          "series": [
+            {
+              "field": "strict",
+              "label": "Strict",
+              "color": "#e8a33d"
+            },
+            {
+              "field": "other",
+              "label": "Other protected areas",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "oecm",
+              "label": "OECMs",
+              "color": "#4db6ac"
+            },
+            {
+              "field": "unprotected",
+              "label": "Unprotected",
+              "color": "#e6e6e0"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "query": "by_category",
+          "title": "Land by IUCN management category",
+          "category": "category",
+          "format": "pct",
+          "series": [
+            {
+              "field": "share",
+              "label": "Share of the land",
+              "color": "#5b8cc0"
+            }
+          ]
+        }
+      ],
+      "method": "Shares are of the area's land: Overture Maps divisions (February 2026) on H3 resolution 8 cells of about 0.7 km², or resolution 6 cells of about 36 km² for the World, whose coastal cells take in some sea. Protected areas are WDPA sites (June 2026) that are not proposed and not UNESCO-MAB biosphere reserves, as for a species. They are counted on resolution 9 cells, each weighted by the largest share of it any site covers, so overlapping sites count once. Strict protection is IUCN categories Ia, Ib and II. OECMs count only with \"Protected areas and OECMs\" chosen, and only where no protected area is. Each cell counts once in the category chart, at the strictest category that covers it."
+    },
+    {
+      "id": "area_species",
+      "label": "Threatened species",
+      "color": "#c62828",
+      "when": {
+        "kind": [
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "The threatened species whose IUCN ranges reach into the area. The share of range says how much of each species' whole range lies here, so a species with a high share depends on this place.",
+      "queries": {
+        "species": {
+          "file": "explore/region/species.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "species-list",
+          "query": "species",
+          "limit": 15
+        }
+      ],
+      "method": "Species are those the IUCN Red List (2025) assesses as critically endangered, endangered or vulnerable, with a range map. Their ranges count where the species is extant, probably extant or possibly extant (as the Range control sets) and native or reintroduced. Each range is matched at its own H3 resolution (8, 6 or 5) to the area's land cells, so a coarse range counts only the land of the area inside its cells. The share of range divides that area by the area of the species' whole range at the same resolution. Choose a species to see its own sections. This section is not computed for the World."
+    },
+    {
+      "id": "area_people",
+      "label": "People",
+      "color": "#8e6bb8",
+      "when": {
+        "kind": [
+          "region",
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "How many people live in the area, and how many of them live inside its protected areas and OECMs. The chart sets the people's shares beside the land's.",
+      "queries": {
+        "people": {
+          "file": "explore/region/people.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "people",
+          "field": "people",
+          "label": "Population",
+          "format": "compact",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "density",
+          "label": "People per km²",
+          "format": "num1",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "protected_people",
+          "label": "People in protected areas",
+          "format": "compact",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "protected_share",
+          "label": "Share in protected areas",
+          "format": "pct",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "number",
+          "query": "people",
+          "field": "strict_share",
+          "label": "Share in strict protected areas",
+          "format": "pct",
+          "row": {
+            "label": "People"
+          }
+        },
+        {
+          "type": "bar",
+          "query": "people",
+          "title": "People and land by protection",
+          "category": "label",
+          "format": "pct",
+          "stacked": true,
+          "series": [
+            {
+              "field": "strict",
+              "label": "Strict",
+              "color": "#e8a33d"
+            },
+            {
+              "field": "other",
+              "label": "Other protected areas",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "oecm",
+              "label": "OECMs",
+              "color": "#4db6ac"
+            },
+            {
+              "field": "outside",
+              "label": "Outside",
+              "color": "#e6e6e0"
+            }
+          ]
+        }
+      ],
+      "method": "Population is GHS-POP 2020 from the Global Human Settlement Layer (JRC, release R2023A), apportioned by area to H3 resolution 9 cells of about 0.1 km². A cell's people count inside protected areas in proportion to the share of the cell that sites cover, so people are taken to be spread evenly within each cell. Protected areas and OECMs follow the rules of the Protection section. Density divides the population by the area's land."
+    },
+    {
+      "id": "area_ecosystems",
+      "label": "Ecosystems",
+      "color": "#2e7d32",
+      "when": {
+        "kind": [
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "How well the area's protected areas represent its ecosystems. Target 3 asks for protection that is ecologically representative, so each ecoregion and each kind of land cover is shown with its own protected share.",
+      "queries": {
+        "ecoregions": {
+          "file": "explore/region/ecoregions.sql"
+        },
+        "land_cover": {
+          "file": "explore/region/land_cover.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "ecoregion-list",
+          "query": "ecoregions",
+          "title": "Ecoregions",
+          "limit": 15
+        },
+        {
+          "type": "bar",
+          "query": "land_cover",
+          "title": "Land cover by protection",
+          "category": "cover",
+          "format": "pct",
+          "stacked": true,
+          "series": [
+            {
+              "field": "protected_of_land",
+              "label": "Protected",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "unprotected_of_land",
+              "label": "Unprotected",
+              "color": "#e6e6e0"
+            }
+          ]
+        }
+      ],
+      "method": "Ecoregions are the WWF Terrestrial Ecoregions of the World (Dinerstein et al. 2017), 847 ecoregions in 14 biomes, on H3 resolution 8 cells; a cell on the border of two ecoregions is given to one. Land cover is Copernicus CGLS-LC100 for 2019, as the share of each resolution 9 cell in each class; forest joins the open and closed forest classes, and water and open sea are left out. Protection follows the rules of the Protection section. A class's protected area weights each cell's class area by the share of the cell that sites cover. Each bar's length is the class's share of the area's land, and its blue part is the protected share of the land. This section is not computed for the World."
+    },
+    {
+      "id": "area_carbon",
+      "label": "Carbon and pressures",
+      "color": "#6d4c41",
+      "when": {
+        "kind": [
+          "region",
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "How much of the area's irrecoverable carbon its protected areas hold, how much tree cover it has lost since 2001, and how far people have modified its land inside and outside protected areas.",
+      "queries": {
+        "carbon": {
+          "file": "explore/region/carbon.sql"
+        },
+        "tree_loss": {
+          "file": "explore/region/tree_loss.sql"
+        },
+        "modification": {
+          "file": "explore/region/modification.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "carbon",
+          "field": "carbon_t",
+          "label": "Irrecoverable carbon in tonnes",
+          "format": "compact"
+        },
+        {
+          "type": "number",
+          "query": "carbon",
+          "field": "density",
+          "label": "Mean tonnes per hectare",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "carbon",
+          "field": "protected_share",
+          "label": "Share in protected areas",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "tree_loss",
+          "field": "loss_km2",
+          "label": "Tree cover loss since 2001",
+          "format": "km2"
+        },
+        {
+          "type": "number",
+          "query": "tree_loss",
+          "field": "loss_protected_share",
+          "label": "Share of loss in protected areas",
+          "format": "pct"
+        },
+        {
+          "type": "bar",
+          "query": "tree_loss",
+          "title": "Tree cover loss by period",
+          "category": "period",
+          "format": "km2",
+          "stacked": true,
+          "series": [
+            {
+              "field": "inside",
+              "label": "In protected areas",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "outside",
+              "label": "Outside",
+              "color": "#b0a89a"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "query": "modification",
+          "title": "Human modification by protection",
+          "category": "label",
+          "format": "pct",
+          "when": {
+            "kind": [
+              "country",
+              "province",
+              "pa",
+              "area"
+            ]
+          },
+          "series": [
+            {
+              "field": "y1990",
+              "label": "1990",
+              "color": "#c9c3b8"
+            },
+            {
+              "field": "y2005",
+              "label": "2005",
+              "color": "#a1887f"
+            },
+            {
+              "field": "y2020",
+              "label": "2020",
+              "color": "#6d4c41"
+            }
+          ]
+        }
+      ],
+      "method": "Irrecoverable carbon is the carbon that, if lost, could not be recovered by 2050: the 2024 map of Noon et al. (2022) in its v2 update by Conservation International (2025), summed to H3 resolution 8 cells. Tree cover loss is Hansen Global Forest Change v1.13 (University of Maryland), the area of 30 m pixels whose tree cover was lost in each year from 2001 to 2025, for any reason and at any canopy density; loss before 2011 was mapped with an older method. Human modification is gHM v3 (Theobald et al. 2025), an index from 0 (none) to 1 (fully modified) shown as a percentage, as the area-weighted mean of the 1990, 2005 and 2020 maps; it is not computed for the World. A cell's carbon, loss or modification counts as protected in proportion to the share of the cell that protected areas cover, following the rules of the Protection section."
+    }
+  ]
 }
