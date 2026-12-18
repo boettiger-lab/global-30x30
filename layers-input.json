@@ -876,8 +876,8 @@
       ]
     },
     {
-      "collection_id": "human-modification",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-human-modification/collection.json",
+      "collection_id": "human-modification/ghm",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-human-modification/ghm/collection.json",
       "assets": [
         {
           "id": "ghm-cog",
