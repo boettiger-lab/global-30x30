@@ -1281,7 +1281,9 @@
     "POPULATION_HEX": "s3://public-population/ghs-pop-2020/hex/h0=*/data_0.parquet",
     "ECOREGIONS": "s3://public-ecoregion/ecoregion.parquet",
     "ECOREGION_HEX": "s3://public-ecoregion/ecoregion/hex/h0=*/data_0.parquet",
-    "LAND_COVER": "s3://public-land-cover/cgls-lc100-2019/hex-fractions/h0=*/data_0.parquet"
+    "LAND_COVER": "s3://public-land-cover/cgls-lc100-2019/hex-fractions/h0=*/data_0.parquet",
+    "CARBON": "s3://public-carbon/rollup-h8/h0=*/data_0.parquet",
+    "GHM": "s3://public-human-modification/ghm-v3/change/aa/hex/year=*/h0=*/data_0.parquet"
   },
   "subject": {
     "label": "Subject",
@@ -2083,6 +2085,122 @@
         }
       ],
       "method": "Ecoregions are the WWF Terrestrial Ecoregions of the World (Dinerstein et al. 2017), 847 ecoregions in 14 biomes, on H3 resolution 8 cells; a cell on the border of two ecoregions is given to one. Land cover is Copernicus CGLS-LC100 for 2019, as the share of each resolution 9 cell in each class; forest joins the open and closed forest classes, and water and open sea are left out. Protection follows the rules of the Protection section. A class's protected area weights each cell's class area by the share of the cell that sites cover. Each bar's length is the class's share of the area's land, and its blue part is the protected share of the land. This section is not computed for the World."
+    },
+    {
+      "id": "area_carbon",
+      "label": "Carbon and pressures",
+      "color": "#6d4c41",
+      "when": {
+        "kind": [
+          "region",
+          "country",
+          "province",
+          "pa",
+          "area"
+        ]
+      },
+      "blurb": "How much of the area's irrecoverable carbon its protected areas hold, how much tree cover it has lost since 2001, and how far people have modified its land inside and outside protected areas.",
+      "queries": {
+        "carbon": {
+          "file": "explore/region/carbon.sql"
+        },
+        "tree_loss": {
+          "file": "explore/region/tree_loss.sql"
+        },
+        "modification": {
+          "file": "explore/region/modification.sql"
+        }
+      },
+      "cards": [
+        {
+          "type": "number",
+          "query": "carbon",
+          "field": "carbon_t",
+          "label": "Irrecoverable carbon in tonnes",
+          "format": "compact"
+        },
+        {
+          "type": "number",
+          "query": "carbon",
+          "field": "density",
+          "label": "Mean tonnes per hectare",
+          "format": "num1"
+        },
+        {
+          "type": "number",
+          "query": "carbon",
+          "field": "protected_share",
+          "label": "Share in protected areas",
+          "format": "pct"
+        },
+        {
+          "type": "number",
+          "query": "tree_loss",
+          "field": "loss_km2",
+          "label": "Tree cover loss since 2001",
+          "format": "km2"
+        },
+        {
+          "type": "number",
+          "query": "tree_loss",
+          "field": "loss_protected_share",
+          "label": "Share of loss in protected areas",
+          "format": "pct"
+        },
+        {
+          "type": "bar",
+          "query": "tree_loss",
+          "title": "Tree cover loss by period",
+          "category": "period",
+          "format": "km2",
+          "stacked": true,
+          "series": [
+            {
+              "field": "inside",
+              "label": "In protected areas",
+              "color": "#5b8cc0"
+            },
+            {
+              "field": "outside",
+              "label": "Outside",
+              "color": "#b0a89a"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "query": "modification",
+          "title": "Human modification by protection",
+          "category": "label",
+          "format": "pct",
+          "when": {
+            "kind": [
+              "country",
+              "province",
+              "pa",
+              "area"
+            ]
+          },
+          "series": [
+            {
+              "field": "y1990",
+              "label": "1990",
+              "color": "#c9c3b8"
+            },
+            {
+              "field": "y2005",
+              "label": "2005",
+              "color": "#a1887f"
+            },
+            {
+              "field": "y2020",
+              "label": "2020",
+              "color": "#6d4c41"
+            }
+          ]
+        }
+      ],
+      "method": "Irrecoverable carbon is the carbon that, if lost, could not be recovered by 2050: the 2024 map of Noon et al. (2022) in its v2 update by Conservation International (2025), summed to H3 resolution 8 cells. Tree cover loss is Hansen Global Forest Change v1.13 (University of Maryland), the area of 30 m pixels whose tree cover was lost in each year from 2001 to 2025, for any reason and at any canopy density; loss before 2011 was mapped with an older method. Human modification is gHM v3 (Theobald et al. 2025), an index from 0 (none) to 1 (fully modified) shown as a percentage, as the area-weighted mean of the 1990, 2005 and 2020 maps; it is not computed for the World. A cell's carbon, loss or modification counts as protected in proportion to the share of the cell that protected areas cover, following the rules of the Protection section."
     }
   ]
 }

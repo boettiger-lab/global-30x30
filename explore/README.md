@@ -17,7 +17,9 @@ the reverse.
   People gives the population and the share of it living in protected areas and
   OECMs, beside the share of the land. Ecosystems lists the area's ecoregions with
   the protected share of each, against the 30% mark, and its land cover classes
-  with their protected parts.
+  with their protected parts. Carbon and pressures gives the irrecoverable carbon
+  in protected areas, tree cover loss since 2001 inside and outside them, and human
+  modification inside and outside them in 1990, 2005 and 2020.
   A protected area shows its WDPA record.
 
 A link keeps the choice: `?subject=species:12520`, `?subject=country:BR`,
@@ -53,6 +55,10 @@ for the World, 7–9 s for Brazil and a few seconds for a province or protected 
 Ecosystems takes about 10 s for its ecoregions and up to 50 s for a country's land
 cover, which reads every land cover fraction in the area; on the World the two take
 100 s and 240 s, so the section is not computed for the World.
+Carbon and pressures takes 13–26 s per query for a country and about a minute each
+for the World's carbon and tree cover loss; human modification would take over four
+minutes for the World, so its chart is left out there, and glen does not run a
+query whose cards are all hidden.
 People takes about 22 s for the World and 6–18 s for a country, province or
 protected area. Threatened species takes 50–60 s for Brazil, California and the Serengeti alike. The
 IUCN range hex is partitioned by `h0` but not sorted by place within a partition, so
@@ -92,6 +98,18 @@ area. Land cover is Copernicus CGLS-LC100 for 2019, as the share of each resolut
 cell in each class; the forest classes are joined, and water and open sea are left
 out. A class's protected area weights each cell's class area by the share of the cell
 that sites cover, which takes the classes to be spread evenly within a cell.
+
+Irrecoverable carbon is the 2024 map of Noon et al. (2022) in its v2 update by
+Conservation International (2025), summed to resolution 8 cells. Tree cover loss is
+Hansen Global Forest Change v1.13, the area of 30 m pixels that lost tree cover in
+each year from 2001 to 2025 at any canopy density, so it runs higher than Global
+Forest Watch's figures at 30% canopy; it is grouped into five-year periods because
+loss before 2011 was mapped with an older method. Human modification is gHM v3
+(Theobald et al. 2025), the area-weighted mean of its 0 to 1 index, shown as a
+percentage. For all three, a resolution 8 cell counts as protected in proportion to
+the share of it that protected areas cover. Worldwide this gives 131 Gt of
+irrecoverable carbon, 27% of it protected, and 6.5 million km² of tree cover loss,
+12% of it inside protected areas.
 
 Population is GHS-POP 2020 (JRC Global Human Settlement Layer, release R2023A),
 apportioned by area to H3 resolution 9 cells. A cell's people count inside protected
