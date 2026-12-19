@@ -25,9 +25,11 @@ the reverse.
 A link keeps the choice: `?subject=species:12520`, `?subject=country:BR`,
 `?subject=province:US-CA`, `?subject=pa:916`.
 
-glen v5.7.0 shows every kind in one row of buttons, with Species beside the region
-kinds, and lists every section in the section menu. SchmidtDSE/glen#627 proposes
-Species and Region as separate sidebar tabs.
+Species and Region are separate sidebar tabs (`subject.tabs`, glen v5.8.0,
+SchmidtDSE/glen#627). The Region tab holds the World and the country, province,
+protected area and drawn or uploaded area kinds. Each tab's section menu and
+settings show only its own sections and controls: Climate scenario, Occurrence
+records and Climate exposure have `"when": {"kind": "species"}`.
 
 | File | Purpose |
 |---|---|

@@ -367,18 +367,96 @@
       "collection_url": "https://s3-west.nrp-nautilus.io/public-carbon/stac-collection.json",
       "assets": [
         {
-          "id": "v2-vulnerable-2024-cog",
-          "display_name": "Vulnerable Ecosystem Carbon (2024)",
-          "group": "Nature's Contributions to People",
+          "id": "v2-irrecoverable-2024-cog",
+          "display_name": "Irrecoverable Carbon",
+          "group": "Carbon",
           "visible": false,
-          "legend_label": "Mg C / ha"
+          "legend_label": "Mg C / ha",
+          "versions": [
+            {
+              "label": "2024",
+              "asset_id": "v2-irrecoverable-2024-cog"
+            },
+            {
+              "label": "2023",
+              "asset_id": "v2-irrecoverable-2023-cog"
+            },
+            {
+              "label": "2022",
+              "asset_id": "v2-irrecoverable-2022-cog"
+            },
+            {
+              "label": "2018",
+              "asset_id": "v2-irrecoverable-2018-cog"
+            }
+          ],
+          "default_version": "2024",
+          "rescale": "0,100"
         },
         {
-          "id": "v2-irrecoverable-2024-cog",
-          "display_name": "Irrecoverable Carbon (2024)",
-          "group": "Nature's Contributions to People",
+          "id": "v2-vulnerable-2024-cog",
+          "display_name": "Vulnerable Carbon",
+          "group": "Carbon",
           "visible": false,
-          "legend_label": "Mg C / ha"
+          "legend_label": "Mg C / ha",
+          "versions": [
+            {
+              "label": "2024",
+              "asset_id": "v2-vulnerable-2024-cog"
+            },
+            {
+              "label": "2018",
+              "asset_id": "v2-vulnerable-2018-cog"
+            },
+            {
+              "label": "2010",
+              "asset_id": "v2-vulnerable-2010-cog"
+            }
+          ],
+          "default_version": "2024",
+          "rescale": "0,200"
+        },
+        {
+          "id": "v2-manageable-2024-cog",
+          "display_name": "Manageable Carbon",
+          "group": "Carbon",
+          "visible": false,
+          "legend_label": "Mg C / ha",
+          "versions": [
+            {
+              "label": "2024",
+              "asset_id": "v2-manageable-2024-cog"
+            },
+            {
+              "label": "2018",
+              "asset_id": "v2-manageable-2018-cog"
+            },
+            {
+              "label": "2010",
+              "asset_id": "v2-manageable-2010-cog"
+            }
+          ],
+          "default_version": "2024",
+          "rescale": "0,250"
+        }
+      ]
+    },
+    {
+      "collection_id": "tree-cover-loss",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-forest-change/tree-cover-loss/collection.json",
+      "assets": [
+        {
+          "id": "tree-cover-2000-cog",
+          "display_name": "Tree Cover 2000 (Hansen)",
+          "group": "Forests",
+          "visible": false,
+          "legend_label": "percent"
+        },
+        {
+          "id": "loss-year-cog",
+          "display_name": "Tree Cover Loss 2001–2025 (Hansen)",
+          "group": "Forests",
+          "visible": false
         }
       ]
     },
@@ -617,25 +695,6 @@
             }
           ],
           "default_version": "L6 – Sub-catchments"
-        }
-      ]
-    },
-    {
-      "collection_id": "tree-cover-loss",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-forest-change/tree-cover-loss/collection.json",
-      "assets": [
-        {
-          "id": "tree-cover-2000-cog",
-          "display_name": "Tree Cover 2000 (Hansen)",
-          "group": "Ecosystems & Freshwater",
-          "visible": false,
-          "legend_label": "percent"
-        },
-        {
-          "id": "loss-year-cog",
-          "display_name": "Tree Cover Loss 2001–2025 (Hansen)",
-          "group": "Ecosystems & Freshwater",
-          "visible": false
         }
       ]
     },
@@ -1067,7 +1126,7 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -1082,7 +1141,7 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -1148,7 +1207,10 @@
                 "value": "ssp585",
                 "label": "SSP5-8.5"
               }
-            ]
+            ],
+            "when": {
+              "kind": "species"
+            }
           },
           {
             "id": "since",
@@ -1172,7 +1234,10 @@
                 "value": "2015",
                 "label": "Since 2015"
               }
-            ]
+            ],
+            "when": {
+              "kind": "species"
+            }
           },
           {
             "id": "exposure_period",
@@ -1193,19 +1258,22 @@
                 "value": "2071-2100",
                 "label": "2071–2100"
               }
-            ]
+            ],
+            "when": {
+              "kind": "species"
+            }
           }
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/uploads.js",
       "options": {}
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/sdm.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/sdm.js",
       "options": {
         "methods_url": "https://schmidtdse.github.io/hexsdm/",
         "gbif": {
@@ -1289,6 +1357,26 @@
   "subject": {
     "label": "Subject",
     "plural": "Subjects",
+    "tabs": [
+      {
+        "id": "species",
+        "label": "Species",
+        "kinds": [
+          "species"
+        ]
+      },
+      {
+        "id": "region",
+        "label": "Region",
+        "kinds": [
+          "country",
+          "province",
+          "pa",
+          "area"
+        ],
+        "region": true
+      }
+    ],
     "region": {
       "id": "world",
       "label": "World",
