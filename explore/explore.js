@@ -178,7 +178,7 @@ const ECO_CSS = `
 `;
 
 export default {
-    name: 'global-30x30-explore',
+    name: 'global-explore',
 
     setup(ctx, options = {}) {
         const paths = options.paths || {};

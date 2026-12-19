@@ -1,4 +1,4 @@
-# global-30x30 — geo-agent app
+# global
 
 A geo-agent configuration for exploring the spatial and social context of the **Kunming-Montreal Global Biodiversity Framework Target 3** ("30×30") — the commitment that at least 30% of terrestrial, inland water, marine and coastal areas be effectively conserved by 2030.
 

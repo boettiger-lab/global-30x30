@@ -30,7 +30,7 @@ spec:
           # Clone YOUR app repo (the GitHub repo you created from the template).
           # Update this URL to point to your own GitHub repo:
           # Update this URL to point to your own GitHub repo:
-          git clone --depth 1 https://github.com/boettiger-lab/global-30x30.git /tmp/repo
+          git clone --depth 1 https://github.com/boettiger-lab/global.git /tmp/repo
           cp /tmp/repo/index.html /usr/share/nginx/html/
           cp /tmp/repo/docs.html /usr/share/nginx/html/
           cp /tmp/repo/layers-input.json /usr/share/nginx/html/
@@ -74,7 +74,7 @@ spec:
         # attaches the bearer token, so the browser never holds the token
         # (geo-query#453). Absolute, because GLEN does new URL(mcp_url).
         - name: MCP_SERVER_URL
-          value: "https://global-30x30.nrp-nautilus.io/api/mcp"
+          value: "https://global.nrp-nautilus.io/api/mcp"
         - name: MCP_AUTH_TOKEN
           valueFrom:
             secretKeyRef:

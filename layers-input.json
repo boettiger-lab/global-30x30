@@ -34,7 +34,7 @@
     ]
   },
   "links": {
-    "github": "https://github.com/boettiger-lab/global-30x30",
+    "github": "https://github.com/boettiger-lab/global",
     "docs": "/docs.html",
     "carbon": true
   },
@@ -1075,7 +1075,7 @@
             "prompt": "geospatial-analyst"
           },
           {
-            "url": "https://global-30x30.nrp-nautilus.io/api/sdm",
+            "url": "https://global.nrp-nautilus.io/api/sdm",
             "optional": true
           }
         ]
