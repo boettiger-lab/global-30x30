@@ -1,8 +1,8 @@
 /**
- * explore.js — What the Explore tab of the global 30x30 app adds to glen v5's
- * report, as a plugin listed in layers-input.json.
+ * explore.js — What the Species and Region tabs of the global 30x30 app add to
+ * glen v5's report, as a plugin listed in layers-input.json.
  *
- * The Explore tab has two ways in (SchmidtDSE/glen#627): a species, or a
+ * The report has two ways in, each its own tab (SchmidtDSE/glen#627): a species, or a
  * region (the World, a country, a province or state, a protected area, or a
  * drawn or uploaded area). For a species this plugin adds the species card,
  * whose photo and description come from web APIs rather than SQL, and draws
@@ -255,12 +255,7 @@ export default {
                     const a = e.target.closest?.('a.iucn-pick');
                     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ctx.report) return;
                     e.preventDefault();
-                    // glen v5.7.0 drops the first choice of a search kind not yet
-                    // opened: it marks the kind's empty list loaded without choosing
-                    // again (SchmidtDSE/glen#628). A second call then looks the species up.
-                    const pick = () => ctx.report.choose(a.dataset.id, { kind: 'species', source: 'table' });
-                    const r = pick();
-                    if (r?.pending && !r.promise) pick();
+                    ctx.report.choose(a.dataset.id, { kind: 'species', source: 'table' });
                 });
             },
             describe(card, rows) {

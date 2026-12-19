@@ -100,12 +100,12 @@ stored range layer.
   with background points, not true absences, so it is not a confirmed distribution.
 - A model's predictions cover land cells only, so they need no land mask.
 
-## The Explore tab
+## The Species and Region tabs
 
-- The Explore tab shows one subject at a time: a species, or a region (the World, a
-  country, a province or state, a protected area, or a drawn or uploaded area). Report
-  its numbers as the tab gives them; do not recompute them by another method, which
-  would contradict the tab.
+- The report shows one subject at a time. The Species tab shows a species, and the
+  Region tab shows a region: the World, a country, a province or state, a protected
+  area, or a drawn or uploaded area. Report the numbers as the tab gives them; do not
+  recompute them by another method, which would contradict the tab.
 - A species' range is the range of its current Red List `id_no` in the IUCN taxonomy
   table. 337 names also have an older, superseded `id_no`, usually from before a
   species split; never merge ranges by name.

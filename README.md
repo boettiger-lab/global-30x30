@@ -4,7 +4,7 @@ A geo-agent configuration for exploring the spatial and social context of the **
 
 Inspired by the analysis in Fajardo et al. 2026, *Social implications of the 30×30 global conservation target* (Nature Communications, [doi:10.1038/s41467-026-71860-8](https://doi.org/10.1038/s41467-026-71860-8)). See [`coverage.md`](coverage.md) for which of that paper's analyses can and cannot be reproduced from the current STAC catalog.
 
-The Explore tab has two ways in, after Map of Life. A **species** is any of the 98,000 with an IUCN range map: its range, GBIF records, Red List assessment, how much of its range is protected, its area of habitat and its climate exposure. A **region** is the World, a country, a province or state, a protected area, or a drawn or uploaded area: how much of its land is protected, against the 30% target. See [`explore/README.md`](explore/README.md). The old species explorer's links (`/iucn/#species=<id>`) redirect to the Explore tab.
+The report has two ways in, after Map of Life, each its own sidebar tab. On the Species tab a **species** is any of the 98,000 with an IUCN range map: its range, GBIF records, Red List assessment, how much of its range is protected, its area of habitat and its climate exposure. On the Region tab a **region** is the World, a country, a province or state, a protected area, or a drawn or uploaded area: how much of its land is protected, against the 30% target. See [`explore/README.md`](explore/README.md). The old species explorer's links (`/iucn/#species=<id>`) redirect to the Species tab.
 
 ## Layers
 
@@ -32,7 +32,7 @@ The agent can also query IUCN ranges and taxonomy, GBIF, iNaturalist and the Cor
 index.html          ← HTML shell — loads core JS/CSS from CDN
 layers-input.json   ← STAC collections + LLM settings + welcome examples
 system-prompt.md    ← LLM system prompt (30×30 framing + caveats)
-explore/            ← the Explore tab's plugin and region SQL
+explore/            ← the Species and Region tabs' plugin and region SQL
 iucn/               ← redirect from the retired species explorer
 sdm/                ← species distribution model builder
 k8s/                ← Kubernetes deployment manifests (optional)

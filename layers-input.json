@@ -1126,7 +1126,7 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/mcp.js",
       "options": {
         "servers": [
           {
@@ -1141,7 +1141,7 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -1207,7 +1207,10 @@
                 "value": "ssp585",
                 "label": "SSP5-8.5"
               }
-            ]
+            ],
+            "when": {
+              "kind": "species"
+            }
           },
           {
             "id": "since",
@@ -1231,7 +1234,10 @@
                 "value": "2015",
                 "label": "Since 2015"
               }
-            ]
+            ],
+            "when": {
+              "kind": "species"
+            }
           },
           {
             "id": "exposure_period",
@@ -1252,19 +1258,22 @@
                 "value": "2071-2100",
                 "label": "2071–2100"
               }
-            ]
+            ],
+            "when": {
+              "kind": "species"
+            }
           }
         ]
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/uploads.js",
       "options": {}
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/sdm.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.8.0/core/plugins/sdm.js",
       "options": {
         "methods_url": "https://schmidtdse.github.io/hexsdm/",
         "gbif": {
@@ -1348,6 +1357,26 @@
   "subject": {
     "label": "Subject",
     "plural": "Subjects",
+    "tabs": [
+      {
+        "id": "species",
+        "label": "Species",
+        "kinds": [
+          "species"
+        ]
+      },
+      {
+        "id": "region",
+        "label": "Region",
+        "kinds": [
+          "country",
+          "province",
+          "pa",
+          "area"
+        ],
+        "region": true
+      }
+    ],
     "region": {
       "id": "world",
       "label": "World",
