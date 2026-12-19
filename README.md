@@ -13,10 +13,12 @@ The layer menu groups the datasets as follows:
 - **Protected & Conserved Areas**: WDPA, WD-OECM, EBSAs (2023) and high seas MPA candidates
 - **Indigenous & Community Lands**: LandMark community and indicative lands, ICCA Registry
 - **Biodiversity Context**: IUCN species richness (2025), IUCN habitat classes (Lumbierres 2021), terrestrial (WWF) and marine (MEOW) ecoregions, Longhurst provinces
-- **Nature's Contributions to People**: NCP biodiversity and natural habitat, irrecoverable and vulnerable carbon
+- **Nature's Contributions to People**: NCP biodiversity and natural habitat
+- **Carbon**: irrecoverable carbon in 2018 and 2022–2024, and vulnerable and manageable carbon in 2010, 2018 and 2024
+- **Forests**: tree cover in 2000 and its loss since 2001 (Hansen)
 - **Biodiversity Intactness (GLOBIO MSA)**: 2015 baseline and three 2050 scenarios
 - **Population**: GHS-POP 2020
-- **Ecosystems & Freshwater**: land cover (CGLS 2019), tree cover and its loss (Hansen), lakes and wetlands (GLWD v2), Ramsar sites, HydroBASINS
+- **Ecosystems & Freshwater**: land cover (CGLS 2019), lakes and wetlands (GLWD v2), Ramsar sites, HydroBASINS
 - **Marine Boundaries**: EEZs and the high seas, extended continental shelves, regional fisheries bodies and VME closures
 - **Coastal & Marine Ecosystems**: mangroves (1985–2025), coral reefs, seagrass, tidal marshes and tidal wetland change
 - **Human Pressures**: human modification (gHM), fishing effort (2012–2024), shipping density, pesticide pollution risk
