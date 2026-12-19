@@ -34,6 +34,15 @@ data:
         listen 80;
         server_name _;
 
+        # The app's old address, global-30x30.nrp-nautilus.io: a page there
+        # moves permanently to the same path on global.nrp-nautilus.io. The
+        # /api, /tiles and /health routes are still served there, because MCP
+        # clients may not follow a redirect and a 301 can turn a POST into a GET.
+        set $old_page "";
+        if ($host = global-30x30.nrp-nautilus.io) { set $old_page "old"; }
+        if ($uri !~ ^/(api|tiles|health)(/|$)) { set $old_page "${old_page}-page"; }
+        if ($old_page = "old-page") { return 301 https://global.nrp-nautilus.io$request_uri; }
+
         include /etc/nginx/glen/base.conf;
         include /etc/nginx/glen/llm.conf;
         include /etc/nginx/glen/mcp.conf;

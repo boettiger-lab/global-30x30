@@ -16,8 +16,21 @@ spec:
   ingressClassName: haproxy
   tls:
     - hosts:
+        - global.nrp-nautilus.io
         - global-30x30.nrp-nautilus.io
   rules:
+    - host: global.nrp-nautilus.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: global-30x30
+                port:
+                  number: 80
+    # The app's old address. nginx sends its pages to global.nrp-nautilus.io
+    # and keeps serving its /api routes, for clients that still use them.
     - host: global-30x30.nrp-nautilus.io
       http:
         paths:
