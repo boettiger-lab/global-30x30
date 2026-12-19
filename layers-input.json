@@ -12,7 +12,8 @@
       0,
       10
     ],
-    "zoom": 2
+    "zoom": 2,
+    "globe": true
   },
   "llm": {
     "user_provided": true,
